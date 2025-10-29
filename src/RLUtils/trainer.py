@@ -315,7 +315,7 @@ def train_on_policy(env, agent, cfg,
     policy_idx = 0
     for i in tq_bar:
         if update_flag:
-            buffer_ = replayBuffer(cfg.off_buffer_size, gamma=cgf.gamma)
+            buffer_ = replayBuffer(cfg.off_buffer_size)
             
         if (1 + i) % test_ep_freq == 0 and policy_idx > 0:
             freq_ep_reward = play(env, agent, cfg, episode_count=test_episode_count, play_without_seed=train_without_seed, render=False)
