@@ -4,6 +4,23 @@
 
 ---
 
+## 0. 文档风格参考基准
+
+优化教程、学习路线和项目首页时，可参考以下公开资料的结构与表达方式，但不得复制其正文、图片或品牌风格：
+
+- [CleanRL](https://docs.cleanrl.dev/)：用 benchmark、训练视频和实验记录证明实现价值，避免只描述“支持某算法”。
+- [Stable-Baselines3](https://stable-baselines3.readthedocs.io/en/master/guide/quickstart.html)：用短示例降低第一次运行成本，用算法能力表帮助读者选型，并明确环境、动作空间和复现边界。
+- [OpenAI Spinning Up](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html)：按“交互直觉 → 术语 → 公式 → 代码”渐进解释，让配图承担概念解释，而非装饰。
+- [EasyRL](https://datawhalechina.github.io/easy-rl/)：将章节、习题、代码和实验入口对应起来，形成可执行的学习路径。
+
+使用这些参考时须遵守：
+
+1. 外部资料只提供写作结构，不提供 AstraRL 的项目事实；算法行为、参数、测试结果和完成状态必须以本仓库源码、测试与 `ROADMAP.md` 为准。
+2. 每篇文档仍只服务一个核心读者意图，不为模仿参考项目而堆砌视频、表格或公式。
+3. 新图片须能解释一个具体问题，并保留本地资源或可编辑图源；外部图片链接不能替代可维护的本地资产。
+
+---
+
 ## 1. 四条不可妥协的铁律
 
 1. **绝不编造（Zero Fabrication）**：严禁为了"增加人味"杜撰个人经历、对话、数据、实验结果或引用来源。缺乏真实细节时，必须向作者提问或插入 `[TODO: 补充真实案例/数据]` 占位符。
