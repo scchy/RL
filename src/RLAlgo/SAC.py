@@ -9,6 +9,7 @@ import torch
 from torch.nn import functional as F
 from ._base_net import DDPGValueNet as valueNet
 from ._base_net import SACPolicyNet as policyNet
+from ._utils import soft_update
 from copy import deepcopy
 
 
@@ -76,10 +77,7 @@ class SAC:
 
 
     def soft_update(self, net, target_net):
-        for param_target, param in zip(target_net.parameters(), net.parameters()):
-            param_target.data.copy_(
-                param_target.data * (1 - self.tau) + param.data * self.tau
-            )
+        soft_update(net, target_net, self.tau)
             
     def train(self):
         self.actor.train()

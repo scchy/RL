@@ -17,6 +17,7 @@ except ImportError:
 import torch
 from .._base_net import DDPGValueNet as valueNet
 from .._base_net import SACPolicyNet as policyNet
+from .._utils import soft_update
 from copy import deepcopy
 
 
@@ -128,10 +129,7 @@ class CQL_H_SAC:
         return reward + self.gamma * next_v * ( 1 - dones )
 
     def soft_update(self, net, target_net):
-        for param_target, param in zip(target_net.parameters(), net.parameters()):
-            param_target.data.copy_(
-                param_target.data * (1 - self.tau) + param.data * self.tau
-            )
+        soft_update(net, target_net, self.tau)
 
     def train(self):
         self.actor.train()

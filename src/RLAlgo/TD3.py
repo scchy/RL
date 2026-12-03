@@ -13,6 +13,7 @@ from ._base_net import TD3ValueNet as valueNet
 from ._base_net import TD3PolicyNet as policyNet
 from ._base_net import TD3CNNPolicyNet as cnnPolicyNet
 from ._base_net import TD3CNNValueNet  as cnnValueNet
+from ._utils import soft_update
 
 
 def picTrans(pic_np):
@@ -284,7 +285,4 @@ class TD3:
         self.target_critic.eval()
 
     def soft_update(self, net, target_net):
-        for param_target, param in zip(target_net.parameters(), net.parameters()):
-            param_target.data.copy_(
-                param_target.data * (1 - self.tau) + param.data * self.tau
-            )
+        soft_update(net, target_net, self.tau)

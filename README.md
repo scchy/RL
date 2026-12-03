@@ -127,6 +127,13 @@ CI 在 Python 3.10、3.11 和 3.12 上执行相同检查，并要求核心语句
 
 在线文档：[https://scchy.github.io/RL](https://scchy.github.io/RL)。项目采用 [MIT License](./LICENSE)。
 
+## 协作与维护
+
+- [贡献指南](./CONTRIBUTING.md)
+- [变更记录](./CHANGELOG.md)
+- [行为准则](./CODE_OF_CONDUCT.md)
+- [安全政策](./SECURITY.md)
+
 ## 训练结果展示
 
 以下结果来自历史实验，用于记录和复现，不代表在所有随机种子下都能获得相同表现。

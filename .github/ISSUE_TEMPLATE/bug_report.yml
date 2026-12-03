@@ -1,0 +1,34 @@
+name: Bug 报告
+description: 报告可复现的算法、安装或训练问题
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 说明实际结果和预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 最小复现步骤
+      description: 提供命令、配置和相关代码，不要粘贴完整大模型文件
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境信息
+      description: Python、PyTorch、Gymnasium、NumPy、操作系统和 GPU/驱动版本
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      description: 粘贴关键错误堆栈；移除令牌、路径中的个人信息和其他敏感内容
+      render: text
