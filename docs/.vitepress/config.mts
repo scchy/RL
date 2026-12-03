@@ -6,6 +6,7 @@ export default defineConfig({
   title: 'AstraRL',
   description: '从公式到智能体：PyTorch 强化学习算法、中文教程、论文笔记与可复现实验。',
   base: '/RL/',
+  srcExclude: ['AGENTS.md'],
   cleanUrls: true,
   lastUpdated: true,
   appearance: true,

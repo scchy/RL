@@ -53,4 +53,5 @@
 | 任务类型 | 必载规范 / Skill | 说明 |
 | :--- | :--- | :--- |
 | **PyTorch 模型开发 / 训练 / 调优** | `fast-dl-training` Skill | 遵循训练加速、显存优化与实验规范 |
+| **技术博客 / 深度复盘 / 文档写作与审稿** | `docs/AGENTS.md` | 遵循四阶段写作流程、真实性门禁与中文排版规范 |
 | **数据分析 / 实验归因 / 业务报告** | `analysis/AGENTS.md`（或 `ana-report` Skill） | 遵循 ANA Struct 五章结构与数据门禁 |
