@@ -8,7 +8,10 @@
 import typing as typ
 import numpy as np
 import os
-from gymnasium.wrappers.normalize import RunningMeanStd
+try:
+    from gymnasium.wrappers.normalize import RunningMeanStd
+except ImportError:
+    from gymnasium.wrappers.stateful_observation import RunningMeanStd
 import torch
 from torch import nn
 from .DTModules.DT_model import DecisionTransformer

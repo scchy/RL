@@ -6,7 +6,6 @@
 
 import torch 
 import numpy as np
-import matplotlib.pyplot as plt
 
 
 class gradCollecter:
@@ -38,6 +37,8 @@ class gradCollecter:
         res = np.percentile(total, np.array(pct_list))
         res_dict = dict(zip([f'P{p}' for p in pct_list], res))
         if plot_flag:
+            import matplotlib.pyplot as plt
+
             plt.hist(total)
             plt.title(f'total norm distribution\n{str(res_dict)}')
             plt.show()
