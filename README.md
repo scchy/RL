@@ -34,8 +34,8 @@ python examples/quickstart_dqn.py --episodes 200
 默认使用 CPU 和固定随机种子，在 CartPole-v1 上训练并评估，模型保存至 `runs/dqn_cartpole/q_net.ckpt`。有 CUDA 环境时追加 `--device cuda`；全部参数可通过 `--help` 查看。
 
 <div align="center">
-  <img src="./docs/pic/duelingDQN_CartPole-v1.gif" alt="Dueling DQN 在 CartPole-v1 上的历史实验回放" width="420" />
-  <p><sub>Dueling DQN · CartPole-v1 历史实验回放 · <a href="./docs/results.md">查看全部 23 组实验</a></sub></p>
+  <img src="./docs/pic/PPO2_Humanoid-v4-simple.gif" alt="PPO2 在 Humanoid-v4 高维连续控制环境中的历史实验回放" width="720" />
+  <p><sub>PPO2 · Humanoid-v4 · 376 维状态 / 17 维连续动作 · <a href="./docs/results.md">查看全部 23 组实验</a></sub></p>
 </div>
 
 ## 为什么是 AstraRL
