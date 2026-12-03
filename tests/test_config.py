@@ -1,3 +1,5 @@
+import os
+
 import gymnasium as gym
 import pytest
 import torch
@@ -41,6 +43,7 @@ def test_config_rejects_invalid_values():
 
 def test_all_seed_reproduces_torch_and_numpy_randomness():
     all_seed(123)
+    assert os.environ["CUBLAS_WORKSPACE_CONFIG"] in {":4096:8", ":16:8"}
     torch_value = torch.rand(1)
     import numpy as np
 

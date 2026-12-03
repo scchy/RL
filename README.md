@@ -1,181 +1,158 @@
-# RL
-Reinforcement learning
+# ToyRL
 
-- 记录强化学习自学的相关东西
-  - github pag [https://scchy.github.io/RL](https://scchy.github.io/RL)
-- 强化学习实践的项目
-- 强化学习的框架 在 [src 目录](./src/)下
+基于 PyTorch 与 Gymnasium 的强化学习学习、研究和实验仓库。包含算法实现、可复现实验、中文教程以及 CS285 作业记录。
 
+项目重点不是封装一个黑盒训练框架，而是提供**可以阅读、运行、调试和复现的算法代码**。
 
-# 框架简介
-目录
-```text
-src
-├── LLMRL
-│   ├── DataWhale-R1.yaml
-│   ├── train_DataWhale-R1.py
-│   └── train_DataWhale-R1.sh
-├── RAGRL
-│   ├── api_chat_test.py
-│   ├── data
-│   ├── rag.md
-│   ├── rag_utils.py
-│   └── simple_rl_rag.py
-├── requestment.txt
-├── RLAlgo
-│   ├── A2C.py
-│   ├── _base_net.py
-│   ├──batchRL
-│   │   └──  cql.py
-│   ├── DDPG.py
-│   ├── DQN.py
-│   ├── grad_ana.py
-│   ├── ICM.py
-│   ├── PPO2_old.py
-│   ├── PPO2.py
-│   ├── PPO.py
-│   ├── SAC.py
-│   ├── SoftQNew.py
-│   ├── SoftQ.py
-│   └── TD3.py
-├── RLUtils
-│   ├── batchRL
-│   │   ├── trainer.py
-│   │   └── utils.py
-│   ├── config.py
-│   ├── env_wrapper.py
-│   ├── __init__.py
-│   ├── memory.py
-│   ├── state_util.py
-│   └── trainer.py
-├── setup.py
-├── test
-│   ├── border_detector.py
-│   ├── README.md
-│   ├── test_ac.py
-│   ├── test_cql.py
-│   ├── test_ddpg.py
-│   ├── test_dqn.py
-│   ├── test_env_explore.ipynb
-│   ├── test_models
-│   ├── test_ppo_atari.py
-│   ├── test_ppo_new.py
-│   ├── test_ppo.py
-│   ├── test_sac.py
-│   ├── test_softQ.py
-│   ├── test_TD3.py
-│   └── wandb
-└── TODO.md
+## 功能
+
+- 在线算法：DQN、Double DQN、Dueling DQN、DDPG、TD3、SAC、PPO、PPO2、A2C、TRPO。
+- 离线算法：CQL、IQL、Decision Transformer。
+- 支持离散/连续控制、Atari 图像输入、向量环境与经验回放。
+- 默认固定 Python、NumPy 和 PyTorch 随机种子，支持 CPU/CUDA。
+- W&B、EnvPool、Atari 和离线数据依赖均为可选安装，不影响核心算法使用。
+- 核心模块具有单元测试和 CartPole 端到端训练测试。
+
+## 安装
+
+要求 Python 3.10 或更高版本。推荐使用虚拟环境：
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -e .
 ```
 
-## 环境要求
+按需安装扩展：
 
-核心包
+```bash
+pip install -e ".[atari]"    # Atari、OpenCV、Torchvision
+pip install -e ".[logging]"  # W&B 与 GPU 显存信息
+pip install -e ".[envpool]"  # EnvPool 向量环境
+pip install -e ".[offline]"  # Minari 与离线强化学习依赖
+pip install -e ".[dev]"      # 测试、静态检查和构建工具
+```
 
-| package | version |
-|--|--|
-|python版本 | `Python 3.10`|
-|torch | 2.1.1|
-|torchvision | 0.16.1|
-|gymnasium | 0.29.1|
-|cloudpickle | 2.2.1|
+## 快速开始
 
+训练 Double DQN，保存最终模型并评估：
 
-## 运行示例
+```bash
+python examples/quickstart_dqn.py --episodes 200
+```
+
+执行一个短时间冒烟训练：
+
+```bash
+python examples/quickstart_dqn.py \
+  --episodes 2 \
+  --max-steps 10 \
+  --off-minimal-size 16 \
+  --sample-size 16 \
+  --eval-episodes 0 \
+  --output runs/smoke
+```
+
+常用参数可通过 `python examples/quickstart_dqn.py --help` 查看。模型默认写入 `runs/dqn_cartpole/q_net.ckpt`。
+
+也可以直接使用原有 API：
+
 ```python
 import gymnasium as gym
-import torch
-from RLAlgo.PPO2 import PPO2
-from RLUtils import train_on_policy, random_play, play, Config, gym_env_desc
 
-env_name = 'Hopper-v4'
-gym_env_desc(env_name)
-path_ = os.path.dirname(__file__) 
-env = gym.make(
-    env_name, 
-    exclude_current_positions_from_observation=True,
-    # healthy_reward=0
-)
+from RLAlgo.DQN import DQN
+from RLUtils import Config, train_off_policy
+
+env = gym.make("CartPole-v1")
 cfg = Config(
-    env, 
-    # 环境参数
-    save_path=os.path.join(path_, "test_models" ,'PPO_Hopper-v4_test2'), 
-    seed=42,
-    # 网络参数
-    actor_hidden_layers_dim=[256, 256, 256],
-    critic_hidden_layers_dim=[256, 256, 256],
-    # agent参数
-    actor_lr=1.5e-4,
-    critic_lr=5.5e-4,
-    gamma=0.99,
-    # 训练参数
-    num_episode=12500,
-    off_buffer_size=512,
-    off_minimal_size=510,
+    env,
+    device="cpu",
+    save_path="runs/dqn",
+    hidden_layers_dim=[128, 128],
+    num_episode=200,
+    off_buffer_size=10_000,
+    off_minimal_size=1_000,
+    sample_size=64,
     max_episode_steps=500,
-    PPO_kwargs={
-        'lmbda': 0.9,
-        'eps': 0.25,
-        'k_epochs': 4, 
-        'sgd_batch_size': 128,
-        'minibatch_size': 12, 
-        'actor_bound': 1,
-        'dist_type': 'beta'
-    }
 )
-agent = PPO2(
+agent = DQN(
     state_dim=cfg.state_dim,
-    actor_hidden_layers_dim=cfg.actor_hidden_layers_dim,
-    critic_hidden_layers_dim=cfg.critic_hidden_layers_dim,
+    hidden_layers_dim=cfg.hidden_layers_dim,
     action_dim=cfg.action_dim,
-    actor_lr=cfg.actor_lr,
-    critic_lr=cfg.critic_lr,
-    gamma=cfg.gamma,
-    PPO_kwargs=cfg.PPO_kwargs,
+    learning_rate=1e-3,
+    gamma=0.99,
     device=cfg.device,
-    reward_func=None
+    dqn_type="DoubleDQN",
 )
-
-agent.train()
-train_on_policy(env, agent, cfg, wandb_flag=False, train_without_seed=True, test_ep_freq=1000, 
-                online_collect_nums=cfg.off_buffer_size,
-                test_episode_count=5)
-agent.load_model(cfg.save_path)
-agent.eval()
-env_ = gym.make(env_name, 
-                exclude_current_positions_from_observation=True,
-                # render_mode='human'
-                )
-play(env_, agent, cfg, episode_count=3, play_without_seed=True, render=False)
+train_off_policy(env, agent, cfg)
+agent.save_model(cfg.save_path)
 ```
+
+更多历史实验入口位于 `src/test/`；这些脚本用于复现实验，不属于快速单元测试。
+
+## 质量检查
+
+```bash
+pip install -e ".[dev]"
+pytest
+ruff check src/RLAlgo/DQN.py src/RLUtils/config.py src/RLUtils/memory.py tests examples
+python -m build
+```
+
+CI 在 Python 3.10、3.11 和 3.12 上执行相同检查。测试不需要 GPU、Atari ROM 或外部服务。
+
+## 可复现性
+
+- 使用 `Config(seed=42, device="cpu")` 显式记录种子与设备。
+- `Config.to_dict()` 返回配置副本，可交给实验跟踪器，避免日志配置污染运行配置。
+- 网络保存为 PyTorch `state_dict`；加载时使用目标设备映射。
+- 完整复现实验时应同时记录依赖版本、环境 ID、算法参数和评估种子。
+
+## 目录
+
+```text
+.
+├── src/
+│   ├── RLAlgo/          # 在线与离线算法、网络定义
+│   ├── RLUtils/         # 配置、经验池、训练循环、环境工具
+│   ├── LLMRL/           # LLMRL 实验
+│   └── RAGRL/           # RAGRL 实验
+├── examples/            # 可直接运行的最小示例
+├── tests/               # 快速单元与集成测试
+├── docs/                # 中文教程和论文笔记
+├── projects/            # 独立算法实践
+└── cs285_2023HW/        # CS285 作业记录
+```
+
+在线文档：[https://scchy.github.io/RL](https://scchy.github.io/RL)。项目采用 [MIT License](./LICENSE)。
 
 ## 训练结果展示
 
-|环境与描述 | 参数函数链接| 效果|
+以下结果来自历史实验，用于记录和复现，不代表在所有随机种子下都能获得相同表现。
+
+| 环境与描述 | 实验入口 | 效果 |
 |-|-|-|
-|[ Hopper-v4 ](state: (11,),action: (3,)(连续 <-1.0 -> 1.0>))| [Hopper_v4_ppo2_test](./src/test/test_ppo.py) |![PPO2-PPO2_Hopper-v4](./docs/pic/PPO2_Hopper-v4.gif) |
-|[ Humanoid-v4 ](state: (376,),action: (17,)(连续 <-0.4 -> 0.4>))| [Humanoid_v4_ppo2_test](./src/test/test_ppo.py) |![PPO2-PPO2_Humanoid-v4](./docs/pic/PPO2_Humanoid-v4-simple.gif) |
-|[ ALE/DemonAttack-v5 ](state: (210, 160, 3),action: 6(离散 ))| [DemonAttack_v5_ppo2_test](./src/test/test_ppo_atari.py) |![PPO2_DemonAttack_v5](./docs/pic/PPO2_DemonAttack_v5.gif) |
-|[ ALE/AirRaid-v5 ](state: (250, 160, 3),action: 6(离散 ))| [AirRaid_v5_ppo2_test](./src/test/test_ppo_atari.py) | ![PPO2_AirRaid_v5](./docs/pic/PPO2_AirRaid_v5.gif)|
-|[ ALE/Alien-v5 ](state: (210, 160, 3),action: 18(离散 ))| [Alien_v5_ppo2_test](./src/test/test_ppo_atari.py) |![PPO2_Alien_v5](./docs/pic/PPO2_Alien_v5.gif) |
-|[ Walker2d-v4 ](state: (17,),action: (6,)(连续 <-1.0 -> 1.0>))| [Walker2d_v4_ppo2_test](./src/test/test_ppo.py)   |![warlker](./docs/pic/PPO2_Walker2d_v4.gif) |
-|[ HumanoidStandup-v4 ](state: (376,),action: (17,)(连续 <-0.4 -> 0.4>))| [HumanoidStandup_v4_ppo2_test](./src/test/test_ppo.py) |![stand](./docs/pic/PPO2_HumanoidStandup_v4.gif) |
-|[ CartPole-v1 ](state: (4,),action: 2(离散))| [duelingDQN: dqn_test](./src/test/test_dqn.py) |  ![duelingDQN_CartPole](./docs/pic/duelingDQN_CartPole-v1.gif) |
-|[ MountainCar-v0 ](state: (2,),action: 3(离散 ))| [duelingDQN: dqn_test](./src/test/test_dqn.py) |  ![duelingDQN_MountainCar](./docs/pic/duelingDQN_MountainCar-v0.gif) |
-|[ Acrobot-v1 ](state: (6,),action: 3(离散 ))| [duelingDQN: Acrobot_dqn_test](./src/test/test_dqn.py) |  ![duelingDQN_Acrobot](./docs/pic/DQN_Acrobot-v1.gif) |
-|[ LunarLander-v2 ](state: (8,),action: 4(离散 ))| [duelingDQN: LunarLander_dqn_test](./src/test/test_dqn.py) |  ![duelingDQN_LunarLander](./docs/pic/duelingDQN_LunarLander-v2.gif) |
-|[ ALE/DemonAttack-v5 ](state: (210, 160, 3),action: 6(离散 ))| [doubleDQN: DemonAttack_v5_dqn_new_test](./src/test/test_dqn.py) |  ![doubleDQN-DemonAc](./docs/pic/DQN_DemonAttack-v5.gif) |
-|[ BipedalWalker-v3 ](state: (24,),action: (4,)(连续 <-1.0 -> 1.0>))| [BipedalWalker_ddpg_test](./src/test/test_ddpg.py) | ![DDPG](./docs/pic/DDPG_BipedalWalker.gif) |
-|[ BipedalWalkerHardcore-v3 ](state: (24,),action: (4,)(连续 <-1.0 -> 1.0>))| [BipedalWalkerHardcore_TD3_test](./src/test/test_TD3.py) | ![TD3](./docs/pic/TD3_perf_new.gif) |
-|[ Reacher-v4 ](state: (11,),action: (2,)(连续 <-1.0 -> 1.0>))| [sac_Reacher_v4_test](./src/test/test_SAC.py) | ![SAC](./docs/pic/SAC_Reacher-v4.gif) |
-|[ Pusher-v4 ](state: (23,),action: (7,)(连续 <-2.0 -> 2.0>))|  [sac_Pusher_v4_test](./src/test/test_SAC.py) | ![SAC-2](./docs/pic/SAC_Pusher-v4.gif) |
-|[ CarRacing-v2 ](state: (96, 96, 3),action: (3,)(连续 <-1.0 -> 1.0>))| [CarRacing_TD3_test](./src/test/test_TD3.py) | ![TD3-car](./docs/pic/TD3_CarRacing-v2.gif) |
-|[ InvertedPendulum-v4 ](state: (4,),action: (1,)(连续 <-3.0 -> 3.0>))| [InvertedPendulum_TD3_test](./src/test/test_TD3.py) | ![TD3-InvertedPendulum](./docs/pic/TD3_InvertedPendulum-v4.gif) |
-|[ HalfCheetah-v4 ](state: (17,),action: (6,)(连续 <-1.0 -> 1.0>))| [HalfCheetah_v4_ppo_test](./src/test/test_ppo.py)  | ![PPO-PPO_HalfCheetah-v4](./docs/pic/PPO_HalfCheetah-v4.gif) |
-|[ ALE/Breakout-v5 ](state: (210, 160, 3),action: 4(离散 ))| [Breakout_v5_ppo2_test](./src/test/test_ppo_atari.py)  |![Breakout](./docs/pic/PPO2_Breakout_v5.gif) |
-|[ ALE/DoubleDunk-v5 ](state: (210, 160, 3),action: 18(离散 ))| [DoubleDunk_v5_ppo2_test](./src/test/test_ppo_atari.py) | ![DoubleDunk](./docs/pic/PPO2_DoubleDunk_v5.gif)|
-|[ ALE/Galaxian-v5 ](state: (210, 160, 3),action: 6(离散 ))| [Galaxian_v5_ppo2_test](./src/test/test_ppo_atari.py)  |![Galaxian](./docs/pic/PPO2_Galaxian_v5.gif) |
-|[ Walker2d-v4 ](state: (17,),action: (6,)(连续 <-1.0 -> 1.0>))| [cql_Walker2d_v4_simple_test](./src/test/test_cql.py)   |![warlker](./docs/pic/CQL_Walk2d-v4.gif) |
-
-
-
+| Hopper-v4；状态 (11,)，动作 (3,)，连续 [-1.0, 1.0] | [PPO2](./src/test/test_ppo.py) | ![PPO2 Hopper](./docs/pic/PPO2_Hopper-v4.gif) |
+| Humanoid-v4；状态 (376,)，动作 (17,)，连续 [-0.4, 0.4] | [PPO2](./src/test/test_ppo.py) | ![PPO2 Humanoid](./docs/pic/PPO2_Humanoid-v4-simple.gif) |
+| ALE/DemonAttack-v5；状态 (210, 160, 3)，6 个离散动作 | [PPO2](./src/test/test_ppo_atari.py) | ![PPO2 DemonAttack](./docs/pic/PPO2_DemonAttack_v5.gif) |
+| ALE/AirRaid-v5；状态 (250, 160, 3)，6 个离散动作 | [PPO2](./src/test/test_ppo_atari.py) | ![PPO2 AirRaid](./docs/pic/PPO2_AirRaid_v5.gif) |
+| ALE/Alien-v5；状态 (210, 160, 3)，18 个离散动作 | [PPO2](./src/test/test_ppo_atari.py) | ![PPO2 Alien](./docs/pic/PPO2_Alien_v5.gif) |
+| Walker2d-v4；状态 (17,)，动作 (6,)，连续 [-1.0, 1.0] | [PPO2](./src/test/test_ppo.py) | ![PPO2 Walker2d](./docs/pic/PPO2_Walker2d_v4.gif) |
+| HumanoidStandup-v4；状态 (376,)，动作 (17,)，连续 [-0.4, 0.4] | [PPO2](./src/test/test_ppo.py) | ![PPO2 HumanoidStandup](./docs/pic/PPO2_HumanoidStandup_v4.gif) |
+| CartPole-v1；状态 (4,)，2 个离散动作 | [Dueling DQN](./src/test/test_dqn.py) | ![Dueling DQN CartPole](./docs/pic/duelingDQN_CartPole-v1.gif) |
+| MountainCar-v0；状态 (2,)，3 个离散动作 | [Dueling DQN](./src/test/test_dqn.py) | ![Dueling DQN MountainCar](./docs/pic/duelingDQN_MountainCar-v0.gif) |
+| Acrobot-v1；状态 (6,)，3 个离散动作 | [Dueling DQN](./src/test/test_dqn.py) | ![Dueling DQN Acrobot](./docs/pic/DQN_Acrobot-v1.gif) |
+| LunarLander-v2；状态 (8,)，4 个离散动作 | [Dueling DQN](./src/test/test_dqn.py) | ![Dueling DQN LunarLander](./docs/pic/duelingDQN_LunarLander-v2.gif) |
+| ALE/DemonAttack-v5；状态 (210, 160, 3)，6 个离散动作 | [Double DQN](./src/test/test_dqn.py) | ![Double DQN DemonAttack](./docs/pic/DQN_DemonAttack-v5.gif) |
+| BipedalWalker-v3；状态 (24,)，动作 (4,)，连续 [-1.0, 1.0] | [DDPG](./src/test/test_ddpg.py) | ![DDPG BipedalWalker](./docs/pic/DDPG_BipedalWalker.gif) |
+| BipedalWalkerHardcore-v3；状态 (24,)，动作 (4,)，连续 [-1.0, 1.0] | [TD3](./src/test/test_TD3.py) | ![TD3 BipedalWalkerHardcore](./docs/pic/TD3_perf_new.gif) |
+| Reacher-v4；状态 (11,)，动作 (2,)，连续 [-1.0, 1.0] | [SAC](./src/test/test_sac.py) | ![SAC Reacher](./docs/pic/SAC_Reacher-v4.gif) |
+| Pusher-v4；状态 (23,)，动作 (7,)，连续 [-2.0, 2.0] | [SAC](./src/test/test_sac.py) | ![SAC Pusher](./docs/pic/SAC_Pusher-v4.gif) |
+| CarRacing-v2；状态 (96, 96, 3)，动作 (3,)，连续 [-1.0, 1.0] | [TD3](./src/test/test_TD3.py) | ![TD3 CarRacing](./docs/pic/TD3_CarRacing-v2.gif) |
+| InvertedPendulum-v4；状态 (4,)，动作 (1,)，连续 [-3.0, 3.0] | [TD3](./src/test/test_TD3.py) | ![TD3 InvertedPendulum](./docs/pic/TD3_InvertedPendulum-v4.gif) |
+| HalfCheetah-v4；状态 (17,)，动作 (6,)，连续 [-1.0, 1.0] | [PPO](./src/test/test_ppo.py) | ![PPO HalfCheetah](./docs/pic/PPO_HalfCheetah-v4.gif) |
+| ALE/Breakout-v5；状态 (210, 160, 3)，4 个离散动作 | [PPO2](./src/test/test_ppo_atari.py) | ![PPO2 Breakout](./docs/pic/PPO2_Breakout_v5.gif) |
+| ALE/DoubleDunk-v5；状态 (210, 160, 3)，18 个离散动作 | [PPO2](./src/test/test_ppo_atari.py) | ![PPO2 DoubleDunk](./docs/pic/PPO2_DoubleDunk_v5.gif) |
+| ALE/Galaxian-v5；状态 (210, 160, 3)，6 个离散动作 | [PPO2](./src/test/test_ppo_atari.py) | ![PPO2 Galaxian](./docs/pic/PPO2_Galaxian_v5.gif) |
+| Walker2d-v4；状态 (17,)，动作 (6,)，连续 [-1.0, 1.0] | [CQL](./src/test/test_cql.py) | ![CQL Walker2d](./docs/pic/CQL_Walk2d-v4.gif) |

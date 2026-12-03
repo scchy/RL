@@ -25,3 +25,19 @@
 
 /cs285_2023HW/HW*/data/*.pkl
 /cs285_2023HW/HW*/data/run_summary/*
+
+# Python tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.venv/
+
+# Local experiments and OS metadata
+runs/
+.DS_Store

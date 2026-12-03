@@ -13,6 +13,8 @@ def all_seed(seed: int = 6666, deterministic: bool = True) -> int:
         raise ValueError("seed must be a non-negative integer")
 
     os.environ["PYTHONHASHSEED"] = str(seed)
+    if deterministic:
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
