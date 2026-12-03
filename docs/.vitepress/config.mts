@@ -1,7 +1,7 @@
+import { defineConfig } from 'vitepress'
 import mathjax3 from 'markdown-it-mathjax3'
-import { withMermaid } from 'vitepress-plugin-mermaid'
 
-export default withMermaid({
+export default defineConfig({
   lang: 'zh-CN',
   title: 'AstraRL',
   description: '从公式到智能体：PyTorch 强化学习算法、中文教程、论文笔记与可复现实验。',
@@ -16,9 +16,6 @@ export default withMermaid({
     ['meta', { property: 'og:title', content: 'AstraRL · 从公式到智能体' }],
     ['meta', { property: 'og:description', content: '能跑、能学、能复现的强化学习项目。' }]
   ],
-  mermaid: {
-    theme: 'default'
-  },
   markdown: {
     lineNumbers: true,
     image: { lazyLoading: true },

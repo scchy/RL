@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="架构流程图">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e2e8f0" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-emphasis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-security" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="#f8fafc"/>
+  <rect width="1200" height="260" rx="18" fill="url(#grid)"/>
+  <text x="30" y="46" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="650" letter-spacing="1.2" fill="#7c3aed">METHOD EVOLUTION · 每一阶段约 10× TIMESTEPS</text>
+  <path d="M 170 132 L 230 132" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+    <rect x="184.0" y="111.0" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="200.0" y="124.0" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#7c3aed">10×</text>
+  <path d="M 370 132 L 430 132" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+    <rect x="384.0" y="111.0" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="400.0" y="124.0" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#7c3aed">10×</text>
+  <path d="M 570 132 L 630 132" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+    <rect x="584.0" y="111.0" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="600.0" y="124.0" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#7c3aed">10×</text>
+  <path d="M 770 132 L 830 132" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+    <rect x="784.0" y="111.0" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="800.0" y="124.0" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#7c3aed">10×</text>
+  <path d="M 970 132 L 1030 132" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+    <rect x="984.0" y="111.0" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="1000.0" y="124.0" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#7c3aed">10×</text>
+  <g filter="url(#shadow)">
+    <rect x="30" y="90" width="140" height="84" rx="12" fill="#ffffff" stroke="#64748b" stroke-opacity="0.32"/>
+    <path d="M 42 90 H 158" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="45" cy="107" r="4" fill="#64748b"/>
+    <text x="55" y="111" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">无梯度方法</text>
+    <text x="42" y="131" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">NES · CMA</text>
+    <text x="42" y="167" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#64748b"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="230" y="90" width="140" height="84" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-opacity="0.32"/>
+    <path d="M 242 90 H 358" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="245" cy="107" r="4" fill="#7c3aed"/>
+    <text x="255" y="111" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">全在线方法</text>
+    <text x="242" y="131" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">A3C</text>
+    <text x="242" y="167" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#7c3aed"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="430" y="90" width="140" height="84" rx="12" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.32"/>
+    <path d="M 442 90 H 558" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="445" cy="107" r="4" fill="#2563eb"/>
+    <text x="455" y="111" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">策略梯度</text>
+    <text x="442" y="131" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">TRPO 等</text>
+    <text x="442" y="167" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#2563eb"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="630" y="90" width="140" height="84" rx="12" fill="#ffffff" stroke="#0891b2" stroke-opacity="0.32"/>
+    <path d="M 642 90 H 758" stroke="#0891b2" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="645" cy="107" r="4" fill="#0891b2"/>
+    <text x="655" y="111" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">回放价值估计</text>
+    <text x="642" y="131" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">Q-learning · DDPG · NAF · SAC</text>
+    <text x="642" y="167" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#0891b2"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="830" y="90" width="140" height="84" rx="12" fill="#ffffff" stroke="#d97706" stroke-opacity="0.32"/>
+    <path d="M 842 90 H 958" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="845" cy="107" r="4" fill="#d97706"/>
+    <text x="855" y="111" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">深度模型 RL</text>
+    <text x="842" y="131" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">PETS · Guided Policy Search</text>
+    <text x="842" y="167" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#d97706"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1030" y="90" width="140" height="84" rx="12" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.32"/>
+    <path d="M 1042 90 H 1158" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="1045" cy="107" r="4" fill="#2563eb"/>
+    <text x="1055" y="111" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">浅层模型 RL</text>
+    <text x="1042" y="131" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">PILCO</text>
+    <text x="1042" y="167" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#2563eb"></text>
+  </g>
+</svg>

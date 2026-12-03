@@ -116,37 +116,7 @@ Github link: [prajjwal1/rl_paradigm](https://github.com/prajjwal1/rl_paradigm)
 
 
 ### 决策流程图
-```mermaid
-flowchart TD
-    %% 起点
-    Start([开始选择离线RL算法])
-
-    %% 判断节点
-    RewardSparse{数据稀疏奖励？}
-    DataEnough{数据量够大？}
-    HighRandom{数据高随机？}
-    LongHorizon{任务horizon长？}
-
-    %% 算法节点
-    UseDT[[使用 DT]]
-    UseFBC[[使用 Filtered-BC]]
-    UseCQL[[使用 CQL]]
-    UseBC[[使用 BC/DT]]
-
-    %% 连线
-    Start --> RewardSparse
-    RewardSparse -- 是 --> DataEnough
-    RewardSparse -- 否 --> HighRandom
-
-    DataEnough -- 是 --> UseDT
-    DataEnough -- 否 --> UseFBC
-
-    HighRandom -- 是 --> UseCQL
-    HighRandom -- 否 --> LongHorizon
-
-    LongHorizon -- 是 --> UseBC
-    LongHorizon -- 否 --> UseCQL
-```
+[![离线强化学习算法选择流程：根据奖励、数据量、随机性与 Horizon 选择 DT、Filtered-BC、BC 或 CQL](/diagrams/offline-rl-decision.svg)](/diagrams/offline-rl-decision.svg)
 
 ### 实践 Checklist（工程落地）
 

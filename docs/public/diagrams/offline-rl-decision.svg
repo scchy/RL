@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" role="img" aria-label="架构流程图">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e2e8f0" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-default" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-emphasis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-security" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="530" rx="18" fill="#f8fafc"/>
+  <rect width="1200" height="530" rx="18" fill="url(#grid)"/>
+  <text x="40" y="46" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="650" letter-spacing="1.2" fill="#e11d48">DATA &amp; TASK ASSESSMENT</text>
+  <text x="920" y="18" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="650" letter-spacing="1.2" fill="#2563eb">ALGORITHM CHOICE</text>
+  <path d="M 200 242 L 250 242" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+  <path d="M 410 242 L 470 112" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+    <rect x="424.0" y="156.0" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="440.0" y="169.0" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#7c3aed">是</text>
+  <path d="M 410 242 L 470 342" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-default)"/>
+    <rect x="424.0" y="271.0" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="440.0" y="284.0" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#94a3b8">否</text>
+  <path d="M 630 112 L 920 65" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+    <rect x="759.0" y="67.5" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="775.0" y="80.5" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#7c3aed">是</text>
+  <path d="M 630 112 L 920 175" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-default)"/>
+    <rect x="759.0" y="122.5" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="775.0" y="135.5" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#94a3b8">否</text>
+  <path d="M 630 342 L 920 445" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-default)"/>
+    <rect x="759.0" y="372.5" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="775.0" y="385.5" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#94a3b8">是</text>
+  <path d="M 630 342 L 680 342" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+    <rect x="639.0" y="321.0" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="655.0" y="334.0" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#7c3aed">否</text>
+  <path d="M 840 342 L 920 315" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow-emphasis)"/>
+    <rect x="864.0" y="307.5" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="880.0" y="320.5" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#7c3aed">是</text>
+  <path d="M 840 342 L 920 445" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow-default)"/>
+    <rect x="864.0" y="372.5" width="32" height="18" rx="8" fill="#f8fafc"/>
+    <text x="880.0" y="385.5" text-anchor="middle" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#94a3b8">否</text>
+  <g filter="url(#shadow)">
+    <rect x="40" y="210" width="160" height="64" rx="12" fill="#ffffff" stroke="#64748b" stroke-opacity="0.32"/>
+    <path d="M 52 210 H 188" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="55" cy="227" r="4" fill="#64748b"/>
+    <text x="65" y="231" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">选择离线 RL 算法</text>
+    <text x="52" y="251" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b"></text>
+    <text x="52" y="267" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#64748b"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="250" y="210" width="160" height="64" rx="12" fill="#ffffff" stroke="#e11d48" stroke-opacity="0.32"/>
+    <path d="M 262 210 H 398" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="265" cy="227" r="4" fill="#e11d48"/>
+    <text x="275" y="231" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">数据是稀疏奖励？</text>
+    <text x="262" y="251" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b"></text>
+    <text x="262" y="267" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#e11d48"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="470" y="80" width="160" height="64" rx="12" fill="#ffffff" stroke="#e11d48" stroke-opacity="0.32"/>
+    <path d="M 482 80 H 618" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="485" cy="97" r="4" fill="#e11d48"/>
+    <text x="495" y="101" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">数据量足够大？</text>
+    <text x="482" y="121" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b"></text>
+    <text x="482" y="137" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#e11d48"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="470" y="310" width="160" height="64" rx="12" fill="#ffffff" stroke="#e11d48" stroke-opacity="0.32"/>
+    <path d="M 482 310 H 618" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="485" cy="327" r="4" fill="#e11d48"/>
+    <text x="495" y="331" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">数据随机性高？</text>
+    <text x="482" y="351" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b"></text>
+    <text x="482" y="367" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#e11d48"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="680" y="310" width="160" height="64" rx="12" fill="#ffffff" stroke="#e11d48" stroke-opacity="0.32"/>
+    <path d="M 692 310 H 828" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="695" cy="327" r="4" fill="#e11d48"/>
+    <text x="705" y="331" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">任务 Horizon 长？</text>
+    <text x="692" y="351" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b"></text>
+    <text x="692" y="367" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#e11d48"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="920" y="30" width="220" height="70" rx="12" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.32"/>
+    <path d="M 932 30 H 1128" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="935" cy="47" r="4" fill="#2563eb"/>
+    <text x="945" y="51" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">使用 DT</text>
+    <text x="932" y="71" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">Decision Transformer</text>
+    <text x="932" y="93" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#2563eb">大数据 · 稀疏奖励</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="920" y="140" width="220" height="70" rx="12" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.32"/>
+    <path d="M 932 140 H 1128" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="935" cy="157" r="4" fill="#2563eb"/>
+    <text x="945" y="161" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">使用 Filtered-BC</text>
+    <text x="932" y="181" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">过滤数据后行为克隆</text>
+    <text x="932" y="203" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#2563eb"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="920" y="280" width="220" height="70" rx="12" fill="#ffffff" stroke="#2563eb" stroke-opacity="0.32"/>
+    <path d="M 932 280 H 1128" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="935" cy="297" r="4" fill="#2563eb"/>
+    <text x="945" y="301" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">使用 BC / DT</text>
+    <text x="932" y="321" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">长序列任务</text>
+    <text x="932" y="343" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#2563eb"></text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="920" y="410" width="220" height="70" rx="12" fill="#ffffff" stroke="#0891b2" stroke-opacity="0.32"/>
+    <path d="M 932 410 H 1128" stroke="#0891b2" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="935" cy="427" r="4" fill="#0891b2"/>
+    <text x="945" y="431" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="650" fill="#0f172a">使用 CQL</text>
+    <text x="932" y="451" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748b">保守价值估计</text>
+    <text x="932" y="473" font-family="Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8" font-weight="600" fill="#0891b2">高随机或短 Horizon</text>
+  </g>
+</svg>

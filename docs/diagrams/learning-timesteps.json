@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "强化学习方法的 Timesteps 演进",
+    "locale": "zh-CN",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase",
+    "output": "docs/public/diagrams/learning-timesteps.html"
+  },
+  "lanes": [
+    {"id": "methods", "label": "方法演进"}
+  ],
+  "phases": [
+    {"id": "gradient_free", "label": "无梯度", "fromCol": 0, "toCol": 0},
+    {"id": "online", "label": "在线策略", "fromCol": 1, "toCol": 2, "variant": "emphasis"},
+    {"id": "replay", "label": "经验回放", "fromCol": 3, "toCol": 3, "variant": "dashed"},
+    {"id": "model_based", "label": "模型驱动", "fromCol": 4, "toCol": 5, "variant": "emphasis"}
+  ],
+  "mainPath": ["gradient_free", "fully_online", "policy_gradient", "replay_value", "deep_model", "shallow_model"],
+  "nodes": [
+    {"id": "gradient_free", "lane": "methods", "col": 0, "type": "external", "label": "无梯度方法", "sublabel": "NES · CMA", "icon": "start"},
+    {"id": "fully_online", "lane": "methods", "col": 1, "type": "frontend", "label": "全在线方法", "sublabel": "A3C"},
+    {"id": "policy_gradient", "lane": "methods", "col": 2, "type": "backend", "label": "策略梯度", "sublabel": "TRPO 等"},
+    {"id": "replay_value", "lane": "methods", "col": 3, "type": "database", "label": "回放价值估计", "sublabel": "Q-learning · DDPG · NAF · SAC"},
+    {"id": "deep_model", "lane": "methods", "col": 4, "type": "cloud", "label": "深度模型 RL", "sublabel": "PETS · Guided Policy Search"},
+    {"id": "shallow_model", "lane": "methods", "col": 5, "type": "backend", "label": "浅层模型 RL", "icon": "success", "sublabel": "PILCO"}
+  ],
+  "edges": [
+    {"from": "gradient_free", "to": "fully_online", "label": "10×", "variant": "emphasis"},
+    {"from": "fully_online", "to": "policy_gradient", "label": "10×", "variant": "emphasis"},
+    {"from": "policy_gradient", "to": "replay_value", "label": "10×", "variant": "emphasis"},
+    {"from": "replay_value", "to": "deep_model", "label": "10×", "variant": "emphasis"},
+    {"from": "deep_model", "to": "shallow_model", "label": "10×", "variant": "emphasis"}
+  ]
+}

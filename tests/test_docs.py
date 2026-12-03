@@ -11,7 +11,9 @@ def test_vitepress_has_complete_configuration():
     assert "base: '/RL/'" in config
     assert "provider: 'local'" in config
     assert "md.use(mathjax3)" in config
-    assert "withMermaid" in config
+    for name in ("rl-route", "learning-timesteps", "offline-rl-decision"):
+        assert (DOCS_ROOT / "public" / "diagrams" / f"{name}.svg").is_file()
+        assert (DOCS_ROOT / "diagrams" / f"{name}.json").is_file()
     assert (DOCS_ROOT / "public" / "logo.svg").is_file()
     assert (DOCS_ROOT / ".vitepress" / "theme" / "index.ts").is_file()
 

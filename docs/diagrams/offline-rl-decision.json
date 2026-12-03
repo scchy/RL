@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "离线强化学习算法选择",
+    "locale": "zh-CN",
+    "visual_preset": "editorial",
+    "quality_profile": "showcase",
+    "output": "docs/public/diagrams/offline-rl-decision.html"
+  },
+  "lanes": [
+    {"id": "assessment", "label": "数据与任务评估"},
+    {"id": "sequence", "label": "序列建模与行为克隆"},
+    {"id": "value", "label": "价值方法"},
+    {"id": "exception", "label": "非稀疏奖励路径", "variant": "exception"}
+  ],
+  "phases": [
+    {"id": "input", "label": "开始", "fromCol": 0, "toCol": 0},
+    {"id": "gates", "label": "关键判断", "fromCol": 1, "toCol": 3, "variant": "emphasis"},
+    {"id": "choice", "label": "算法选择", "fromCol": 4, "toCol": 5, "variant": "dashed"}
+  ],
+  "mainPath": ["start", "reward_sparse", "data_enough", "use_dt"],
+  "nodes": [
+    {"id": "start", "lane": "assessment", "col": 0, "type": "external", "label": "选择离线 RL 算法", "icon": "start"},
+    {"id": "reward_sparse", "lane": "assessment", "col": 1, "type": "security", "label": "数据是稀疏奖励？", "icon": "decision"},
+    {"id": "data_enough", "lane": "assessment", "col": 2, "type": "security", "label": "数据量足够大？", "icon": "decision"},
+    {"id": "high_random", "lane": "exception", "col": 1, "type": "security", "label": "数据随机性高？", "icon": "decision"},
+    {"id": "long_horizon", "lane": "assessment", "col": 3, "type": "security", "label": "任务 Horizon 长？", "icon": "decision"},
+    {"id": "use_dt", "lane": "sequence", "col": 3, "type": "backend", "label": "使用 DT", "icon": "success", "sublabel": "Decision Transformer", "tag": "大数据 · 稀疏奖励"},
+    {"id": "use_fbc", "lane": "sequence", "col": 4, "type": "backend", "label": "使用 Filtered-BC", "sublabel": "过滤数据后行为克隆"},
+    {"id": "use_bc", "lane": "sequence", "col": 5, "type": "backend", "label": "使用 BC / DT", "sublabel": "长序列任务"},
+    {"id": "use_cql", "lane": "value", "col": 4, "type": "database", "label": "使用 CQL", "sublabel": "保守价值估计", "tag": "高随机或短 Horizon"}
+  ],
+  "edges": [
+    {"from": "start", "to": "reward_sparse", "variant": "emphasis"},
+    {"from": "reward_sparse", "to": "data_enough", "label": "是", "variant": "emphasis"},
+    {"from": "reward_sparse", "to": "high_random", "label": "否", "variant": "default", "role": "branch"},
+    {"from": "data_enough", "to": "use_dt", "label": "是", "variant": "emphasis"},
+    {"from": "data_enough", "to": "use_fbc", "label": "否", "variant": "default", "role": "branch"},
+    {"from": "high_random", "to": "use_cql", "label": "是", "variant": "default", "role": "branch"},
+    {"from": "high_random", "to": "long_horizon", "label": "否", "variant": "emphasis"},
+    {"from": "long_horizon", "to": "use_bc", "label": "是", "variant": "emphasis"},
+    {"from": "long_horizon", "to": "use_cql", "label": "否", "variant": "default", "role": "branch"}
+  ]
+}
