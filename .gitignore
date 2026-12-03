@@ -42,6 +42,9 @@ htmlcov/
 build/
 dist/
 .venv/
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
 
 # Local experiments and OS metadata
 runs/

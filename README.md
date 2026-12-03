@@ -1,24 +1,68 @@
-# AstraRL
+<div align="center">
+  <img src="./.github/assets/banner.svg" alt="AstraRL：从公式到智能体，能跑、能学、能复现" width="100%" />
 
-> 从算法理解到可复现研究与工程实践。
+  <h3>把强化学习的「原理、代码与实验」连成一条完整路径</h3>
 
-AstraRL 是基于 PyTorch 与 Gymnasium 的强化学习项目，提供清晰的算法实现、中文教程、可运行示例和历史权重兼容能力。
+  [![CI](https://github.com/scchy/RL/actions/workflows/ci.yml/badge.svg)](https://github.com/scchy/RL/actions/workflows/ci.yml)
+  [![Docs](https://img.shields.io/badge/Docs-online-6d4aff)](https://scchy.github.io/RL/)
+  [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+  [![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+  [![Algorithms](https://img.shields.io/badge/Algorithms-10%2B-blueviolet)](#算法地图)
+  [![License](https://img.shields.io/badge/License-MIT-22c55e)](./LICENSE)
 
-## 特点
+  [快速开始](#快速开始) · [算法地图](#算法地图) · [实验回放](./docs/results.md) · [中文文档](https://scchy.github.io/RL/) · [English](#english)
+</div>
 
-- **算法覆盖**：DQN、DDPG、TD3、SAC、PPO/PPO2、A2C、TRPO、CQL 和 Decision Transformer。
-- **可复现**：固定随机种子，支持 CPU/CUDA、可选依赖和真实历史权重加载。
-- **可验证**：CI 覆盖 Python 3.10–3.12，包含算法更新、文档链接和真实检查点测试。
+---
 
-## 安装
+很多 RL 仓库只给你算法代码；AstraRL 把「为什么、怎么实现、效果如何」连成闭环——**中文推导、PyTorch 实现、最小示例、论文笔记与 23 组历史实验回放彼此对应**。默认 CPU、固定随机种子，真实历史权重参与 CI，让学习不止于 `import` 成功。
 
-要求 Python 3.10+：
+<a id="english"></a>
+**English:** AstraRL is a reproducible reinforcement learning project built with PyTorch and Gymnasium, combining readable implementations, hands-on examples, Chinese tutorials, paper notes, and experiment replays—from DQN and PPO to offline RL.
+
+## 快速开始
+
+要求 Python 3.10+。四行命令跑通第一个 Double DQN 智能体：
 
 ```bash
+git clone https://github.com/scchy/RL.git
+cd RL
 pip install -e .
+python examples/quickstart_dqn.py --episodes 200
 ```
 
-按需安装扩展：
+默认使用 CPU 和固定随机种子，在 CartPole-v1 上训练并评估，模型保存至 `runs/dqn_cartpole/q_net.ckpt`。有 CUDA 环境时追加 `--device cuda`；全部参数可通过 `--help` 查看。
+
+<div align="center">
+  <img src="./docs/pic/duelingDQN_CartPole-v1.gif" alt="Dueling DQN 在 CartPole-v1 上的历史实验回放" width="420" />
+  <p><sub>Dueling DQN · CartPole-v1 历史实验回放 · <a href="./docs/results.md">查看全部 23 组实验</a></sub></p>
+</div>
+
+## 为什么是 AstraRL
+
+| 只有算法代码 | AstraRL 的完整学习闭环 |
+| --- | --- |
+| 公式、实现与实验彼此分散 | 中文推导 → 可读实现 → 最小示例 → 历史回放 |
+| 不知道从何学起 | MDP → 价值方法 → 策略优化 → 离线 RL 的明确路线 |
+| 环境、种子与结果难以追踪 | 固定随机种子，支持 CPU/CUDA，记录环境与实验入口 |
+| `import` 成功就算完成 | CI 覆盖算法更新、文档链接和真实历史权重前向推理 |
+
+**想动手？** 从最小示例开始，修改环境、网络与训练参数，再用真实回放对照实验结果。
+
+**想读懂？** 沿中文路线学习，让公式、代码与论文笔记互相对照。
+
+## 算法地图
+
+| 方向 | 已实现算法 | 推荐入口 |
+| --- | --- | --- |
+| 价值方法 | DQN、Double DQN、Dueling DQN | [DQN 原理与变体](./docs/zh-cn/07-基于价值的DQN_DoubleDQN_DuelingDQN.md) |
+| 策略优化 | A2C、TRPO、PPO、PPO2 | [PPO 与 Actor-Critic](./docs/zh-cn/09-基于策略的PPO.md) |
+| 连续控制 | DDPG、TD3、SAC | [策略方法总结](./docs/zh-cn/14-基于策略的方法总结.md) |
+| 离线与序列决策 | CQL、Decision Transformer | [Offline RL 与 CQL](./docs/zh-cn/17-batchRL_CQL.md) |
+
+不知道从哪开始？打开[完整学习路线](./docs/guide.md)。
+
+## 按需安装
 
 ```bash
 pip install -e ".[atari]"    # Atari 与图像预处理
@@ -26,22 +70,6 @@ pip install -e ".[logging]"  # W&B 与 GPU 信息
 pip install -e ".[offline]"  # 离线强化学习
 pip install -e ".[dev]"      # 测试、静态检查与构建
 ```
-
-## 快速开始
-
-```bash
-python examples/quickstart_dqn.py --episodes 200
-```
-
-该命令在 CartPole-v1 上训练 Double DQN，默认使用 CPU，并将模型保存到 `runs/dqn_cartpole/q_net.ckpt`。
-
-使用 GPU：
-
-```bash
-python examples/quickstart_dqn.py --device cuda --episodes 200
-```
-
-更多参数见 `python examples/quickstart_dqn.py --help`。
 
 ## 发布与容器
 
@@ -54,9 +82,9 @@ docker run --rm ghcr.io/scchy/astral:latest --device cpu --episodes 2 --eval-epi
 
 ## 文档与实验
 
-- [在线学习文档](https://scchy.github.io/RL/)
-- [历史实验结果与 GIF](./docs/results.md)
-- [迭代路线图与兼容契约](./ROADMAP.md)
+- [在线学习文档](https://scchy.github.io/RL/)：教程、公式、论文笔记与全站搜索。
+- [历史实验结果与 GIF](./docs/results.md)：环境、实验入口与回放一一对应。
+- [迭代路线图与兼容契约](./ROADMAP.md)：项目计划和历史兼容边界。
 
 ## 历史权重兼容
 
@@ -81,11 +109,13 @@ python -m build
 ├── src/          # 核心算法与运行工具
 ├── examples/     # 官方最小示例
 ├── tests/        # 自动化与历史权重测试
-├── docs/         # 教程、论文笔记与实验结果
+├── docs/         # VitePress 教程、论文笔记与实验结果
 ├── projects/     # 独立算法实践
 └── experiments/  # 课程、自学与探索性实验
 ```
 
 ## 社区
+
+如果这个项目帮你跑通了一个算法或读懂了一篇论文，欢迎 Star、分享或参与贡献。
 
 [贡献指南](./CONTRIBUTING.md) · [变更记录](./CHANGELOG.md) · [行为准则](./CODE_OF_CONDUCT.md) · [安全政策](./SECURITY.md) · [MIT License](./LICENSE)

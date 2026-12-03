@@ -135,7 +135,7 @@ class multiTDReg:
 
 > 每当数据序列由动态系统（by a system that has a state which evolves and is partially revealed over time.）生成时， TD方法会发挥更大的作用
 
-Random-walk Env example : [github: 1988_randomWalk_td.py ](./1988_randomWalk_td.py)
+Random-walk Env example : [github: 1988_randomWalk_td.py](https://github.com/scchy/RL/blob/main/docs/zh-cn/papers/1988_randomWalk_td.py)
 $P(s=G|s=x) \rightarrow z=E[V(S=x)]$
 
 ![](../../pic/paper_1988_td_env1.png)

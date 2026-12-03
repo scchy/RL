@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">AstraRL</title>
+  <defs>
+    <linearGradient id="background" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="20" y1="96" x2="112" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a5f3fc" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#cffafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#background)"/>
+  <path d="M30 94 57 32h14l27 62H82l-5.5-14H51.5L46 94H30Zm27-28h14L64 47 57 66Z" fill="white"/>
+  <path d="M19 82c11 21 42 27 67 17 17-7 27-20 27-34" fill="none" stroke="url(#orbit)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="108" cy="56" r="6" fill="#a5f3fc"/>
+  <circle cx="108" cy="56" r="2.5" fill="white"/>
+</svg>

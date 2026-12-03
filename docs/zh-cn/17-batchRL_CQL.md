@@ -150,7 +150,7 @@ critic_final_loss = critic_1_loss + (min_qf1_loss - q1.mean()) * self.min_q_weig
 
 ## Train Test
 
-[detial python code: test_cql.py](../../src/test/test_cql.py)
+[detial python code: test_cql.py](https://github.com/scchy/RL/blob/main/src/test/test_cql.py)
 
 ```python
 

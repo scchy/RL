@@ -217,12 +217,12 @@ actor_loss = -sum(
 ```
 
 
-完整实现[SoftQNew.py](../../src/RLAlgo/SoftQNew.py)
+完整实现[SoftQNew.py](https://github.com/scchy/RL/blob/main/src/RLAlgo/SoftQNew.py)
 
 
 ### 3. 试验
 
-完整实现[test_softQ.py < sqlnew_Walker2d_v4_test > ](../../src/test/test_softQ.py)
+完整实现[test_softQ.py < sqlnew_Walker2d_v4_test > ](https://github.com/scchy/RL/blob/main/src/test/test_softQ.py)
 ```python
 
 def sqlnew_Walker2d_v4_test():

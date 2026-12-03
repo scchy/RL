@@ -63,7 +63,7 @@ $-\beta E_{(x, y_w, t_l)\sim D}[\sigma (\hat{r}_{\theta}(x, y_l), \hat{r}_{\thet
 
 |symbol | sample | explain |
 |-|-|-|
-|$x$|<Some long Reddit post explaining a situation> | input |
+|$x$|`<Some long Reddit post explaining a situation>` | input |
 |$y_w$| TL;DR: My gf hates i have my own chef and maid. She is worried about us moving together but thinks I should make my own things| chosen |
 |$y_l$| TL;DR: I'm chef and my gf dosem't like it | rejected |
 |$y \sim P_{\pi _{ref}}(.\|x)$| My gf hates me. My own chef and maid bother her.She asks me to cook things.I have a chef and maid. My gf doesn't like that fact and hates me | model samples |
