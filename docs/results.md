@@ -31,3 +31,5 @@
 ## 兼容性验证
 
 [历史权重加载与推理测试](https://github.com/scchy/RL/blob/main/tests/test_historical_checkpoints.py)覆盖 MLP、CNN、共享 CNN 及多种 Agent 加载路径。
+
+机器可读的[检查点清单](https://github.com/scchy/RL/blob/main/src/test/checkpoints.json)记录全部 23 组结果的实验入口、网络参数、预处理、种子和权重哈希。目前 19 组权重可用，共校验 32 个文件；CartPole、MountainCar、Acrobot 和 SAC Reacher 的缺失原因已显式记录。清单完整性由 `pytest tests/test_checkpoint_manifest.py` 验证，不代表这些项目已经完成真实环境 rollout。

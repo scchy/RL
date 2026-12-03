@@ -8,7 +8,7 @@
 - `src/RLUtils/`：配置、经验池、训练评估和环境工具，通过 `policy/update` 接口调用 Agent。
 - `examples/`：面向新用户的最小可运行入口。
 - `tests/`：单元、集成、文档、布局和历史权重测试。
-- `docs/`：Docsify 教程与实验结果。
+- `docs/`：VitePress 教程与实验结果。
 - `projects/`：独立算法实践。
 - `experiments/`：课程、自学、日志和探索性内容，不进入核心 wheel。
 

@@ -1,0 +1,755 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "ppo2-hopper-v4",
+      "environment": "Hopper-v4",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo.py::Hopper_v4_ppo2_new_test",
+      "gif": "docs/pic/PPO2_Hopper-v4.gif",
+      "seed": 42,
+      "network": {
+        "actor_hidden_layers": [
+          256,
+          256,
+          256
+        ],
+        "critic_hidden_layers": [
+          256,
+          256,
+          256
+        ],
+        "distribution": "beta"
+      },
+      "preprocessing": {
+        "observation": "exclude_current_positions_from_observation=True",
+        "num_envs": 4
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO2_Hopper-v4_beta/PPO_actor.ckpt",
+          "sha256": "31559c265a9baaa407198edb70ee2084821d233e28b25df321ceaed3a7c81041"
+        },
+        {
+          "path": "src/test/test_models/PPO2_Hopper-v4_beta/PPO_critic.ckpt",
+          "sha256": "62408d6f06ea7a90ca0ff6857f36b0806ff8506e66fa664cde9f0cad92a1251c"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo2-humanoid-v4",
+      "environment": "Humanoid-v4",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo.py::Humanoid_v4_ppo2_test",
+      "gif": "docs/pic/PPO2_Humanoid-v4-simple.gif",
+      "seed": 202405,
+      "network": {
+        "actor_hidden_layers": [
+          128,
+          128,
+          128
+        ],
+        "critic_hidden_layers": [
+          128,
+          128,
+          128
+        ],
+        "distribution": "norm"
+      },
+      "preprocessing": {
+        "observation": "NormalizeObservation with checkpoint norm_env.pkl",
+        "reward": "no normalization",
+        "num_envs": 128
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO_Humanoid-v4-True-4/PPO_actor.ckpt",
+          "sha256": "7d1aa69dbab1c66c817deab43c3f7e3ab5020c6f75dbcd7df5548ac64eb5ba59"
+        },
+        {
+          "path": "src/test/test_models/PPO_Humanoid-v4-True-4/PPO_critic.ckpt",
+          "sha256": "9c56177196ef85224e8c492b3b9f0ea477b086369c33b67298e2b109b31377bf"
+        },
+        {
+          "path": "src/test/test_models/PPO_Humanoid-v4-True-4/norm_env.pkl",
+          "sha256": "fbc49a0a09819685d457a822b54eab32d2b082d79f3b1ecd6be607a3d5b88515"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo2-demonattack-v5",
+      "environment": "ALE/DemonAttack-v5",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo_atari.py::DemonAttack_v5_ppo2_test",
+      "gif": "docs/pic/PPO2_DemonAttack_v5.gif",
+      "seed": 202404,
+      "network": {
+        "architecture": "Atari CNN + MLP",
+        "actor_hidden_layers": [
+          200
+        ],
+        "critic_hidden_layers": [
+          200
+        ]
+      },
+      "preprocessing": {
+        "wrapper": "make_atari_env defaults",
+        "evaluation_clip_reward": false
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO2_ALE-DemonAttack-v5-2/PPO_actor.ckpt",
+          "sha256": "918e51e8eee2bd52b97b0cbc4606314ca3c5f3a48ec106ebc9bbeb26904c2f75"
+        },
+        {
+          "path": "src/test/test_models/PPO2_ALE-DemonAttack-v5-2/PPO_critic.ckpt",
+          "sha256": "b5685a62ac2638be1a0ce25bfa7cd16e185b2e91883cc007453cd48909809e48"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo2-airraid-v5",
+      "environment": "ALE/AirRaid-v5",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo_atari.py::AirRaid_v5_ppo2_test",
+      "gif": "docs/pic/PPO2_AirRaid_v5.gif",
+      "seed": 202404,
+      "network": {
+        "architecture": "Atari CNN + MLP",
+        "actor_hidden_layers": [
+          200
+        ],
+        "critic_hidden_layers": [
+          200
+        ]
+      },
+      "preprocessing": {
+        "wrapper": "make_atari_env defaults"
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO2_ALE-AirRaid-v5-2/PPO_actor.ckpt",
+          "sha256": "33cb44311c7fa245c7ac4a0807b64c9f98d8c74254a6d669289e08952d8db885"
+        },
+        {
+          "path": "src/test/test_models/PPO2_ALE-AirRaid-v5-2/PPO_critic.ckpt",
+          "sha256": "4feab9ed0d19e41e4caf58882380098ccbbc49fc790cd1afa5bcedefdf0cdbf4"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo2-alien-v5",
+      "environment": "ALE/Alien-v5",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo_atari.py::Alien_v5_ppo2_test",
+      "gif": "docs/pic/PPO2_Alien_v5.gif",
+      "seed": 202404,
+      "network": {
+        "architecture": "Atari CNN + MLP",
+        "actor_hidden_layers": [
+          240
+        ],
+        "critic_hidden_layers": [
+          240
+        ],
+        "max_pooling": false
+      },
+      "preprocessing": {
+        "wrapper": "make_atari_env defaults"
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO2_ALE-Alien-v5-1/PPO_actor.ckpt",
+          "sha256": "a5b7de85d9f98375c3ce3b0a46664d0eea5839f0bec0bbe8c1ce246444dde5f6"
+        },
+        {
+          "path": "src/test/test_models/PPO2_ALE-Alien-v5-1/PPO_critic.ckpt",
+          "sha256": "c1e70a5e5343c6245783fd0821a496740c7ab37de1ccc1f3e494599ca564418f"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo2-walker2d-v4",
+      "environment": "Walker2d-v4",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo.py::Walker2d_v4_ppo2_test",
+      "gif": "docs/pic/PPO2_Walker2d_v4.gif",
+      "seed": 202405,
+      "network": {
+        "actor_hidden_layers": [
+          200,
+          200
+        ],
+        "critic_hidden_layers": [
+          200,
+          200
+        ],
+        "distribution": "beta"
+      },
+      "preprocessing": {
+        "observation": "NormalizeObservation with checkpoint norm_env.pkl",
+        "reward": "no normalization",
+        "num_envs": 64
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO_Walker2d-v4-True-1/PPO_actor.ckpt",
+          "sha256": "6ca714aef42a08df99aaf99c8464872bc9cb13df01f928d1f2b739b06be322f9"
+        },
+        {
+          "path": "src/test/test_models/PPO_Walker2d-v4-True-1/PPO_critic.ckpt",
+          "sha256": "5b059fe8ba1068886db387bdff75a95e3bd2d13262a95878be1e03eb8e002d8b"
+        },
+        {
+          "path": "src/test/test_models/PPO_Walker2d-v4-True-1/norm_env.pkl",
+          "sha256": "eb99a3706ce4d52bb835e0405b9221741d6182e841b70185b68d5044f7fcc2af"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo2-humanoidstandup-v4",
+      "environment": "HumanoidStandup-v4",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo.py::HumanoidStandup_v4_ppo2_test",
+      "gif": "docs/pic/PPO2_HumanoidStandup_v4.gif",
+      "seed": 202405,
+      "network": {
+        "actor_hidden_layers": [
+          256,
+          256,
+          256
+        ],
+        "critic_hidden_layers": [
+          256,
+          256,
+          256
+        ],
+        "distribution": "beta"
+      },
+      "preprocessing": {
+        "observation": "NormalizeObservation with checkpoint norm_env.pkl",
+        "reward": "training reward divided by 1000",
+        "num_envs": 128
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO_HumanoidStandup-v4-True-1/PPO_actor.ckpt",
+          "sha256": "7617fcf2d0e717f0f028dd306470912a64d64c7e3433456b9b72514d60fd7d0f"
+        },
+        {
+          "path": "src/test/test_models/PPO_HumanoidStandup-v4-True-1/PPO_critic.ckpt",
+          "sha256": "2b9aced41f4fdb7d707d586d79dc7cbc4ca9f07e5f832f852cbc09db8b688b11"
+        },
+        {
+          "path": "src/test/test_models/PPO_HumanoidStandup-v4-True-1/norm_env.pkl",
+          "sha256": "c4a64b469c25a870ecd7cc07cd46c7b35e54e34e06ac518fe84e7a764cc914bc"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "dueling-dqn-cartpole-v1",
+      "environment": "CartPole-v1",
+      "algorithm": "Dueling DQN",
+      "entry": "src/test/test_dqn.py::dqn_test",
+      "gif": "docs/pic/duelingDQN_CartPole-v1.gif",
+      "seed": 42,
+      "network": {
+        "dqn_type": "duelingDQN",
+        "hidden_layers": [
+          32,
+          32
+        ]
+      },
+      "preprocessing": {
+        "observation": "none"
+      },
+      "status": "missing",
+      "artifacts": [],
+      "missing_reason": "历史权重使用 Windows 本地路径，仓库没有对应的 Dueling DQN CartPole 权重；现有未跟踪 CartPole-v1 权重属于 DoubleDQN，不能混用。"
+    },
+    {
+      "id": "dueling-dqn-mountaincar-v0",
+      "environment": "MountainCar-v0",
+      "algorithm": "Dueling DQN",
+      "entry": "src/test/test_dqn.py::dqn_test",
+      "gif": "docs/pic/duelingDQN_MountainCar-v0.gif",
+      "seed": 42,
+      "network": {
+        "dqn_type": "duelingDQN",
+        "hidden_layers": [
+          32,
+          32
+        ]
+      },
+      "preprocessing": {
+        "observation": "none"
+      },
+      "status": "missing",
+      "artifacts": [],
+      "missing_reason": "历史权重使用 Windows 本地路径 D:\\TMP\\dqn_target_q.ckpt，仓库未包含该文件。"
+    },
+    {
+      "id": "dueling-dqn-acrobot-v1",
+      "environment": "Acrobot-v1",
+      "algorithm": "Dueling DQN",
+      "entry": "src/test/test_dqn.py::Acrobot_dqn_test",
+      "gif": "docs/pic/DQN_Acrobot-v1.gif",
+      "seed": 42,
+      "network": {
+        "dqn_type": "duelingDQN",
+        "hidden_layers": [
+          128,
+          64
+        ]
+      },
+      "preprocessing": {
+        "observation": "none"
+      },
+      "status": "missing",
+      "artifacts": [],
+      "missing_reason": "历史权重使用 Windows 本地路径 D:\\TMP\\Acrobot_dqn_target_q.ckpt，仓库未包含该文件。"
+    },
+    {
+      "id": "dueling-dqn-lunarlander-v2",
+      "environment": "LunarLander-v2",
+      "algorithm": "Dueling DQN",
+      "entry": "src/test/test_dqn.py::LunarLander_dqn_test",
+      "gif": "docs/pic/duelingDQN_LunarLander-v2.gif",
+      "seed": 42,
+      "network": {
+        "dqn_type": "duelingDQN",
+        "hidden_layers": [
+          128,
+          64
+        ]
+      },
+      "preprocessing": {
+        "observation": "none"
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/dqn_LunarLander-v2_1.ckpt",
+          "sha256": "734b557d98fe2cc141857fc16fd3bd479d727904d7f71e54e811243d2881e05d"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "double-dqn-demonattack-v5",
+      "environment": "ALE/DemonAttack-v5",
+      "algorithm": "Double DQN",
+      "entry": "src/test/test_dqn.py::DemonAttack_v5_dqn_new_test",
+      "gif": "docs/pic/DQN_DemonAttack-v5.gif",
+      "seed": 42,
+      "network": {
+        "dqn_type": "DoubleDQN-CNN",
+        "hidden_layers": [
+          200,
+          200
+        ]
+      },
+      "preprocessing": {
+        "skip": 5,
+        "cut_slices": [
+          [
+            15,
+            188
+          ],
+          [
+            0,
+            160
+          ]
+        ],
+        "grayscale": true,
+        "shape": 84,
+        "num_stack": 4
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/dqn_DemonAttack-v5-new_1/q_net.ckpt",
+          "sha256": "bb8cb8bcaebdee6ac25b6f1bdee9d54bb13549aa57075fec4acfb44e229083ef"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ddpg-bipedalwalker-v3",
+      "environment": "BipedalWalker-v3",
+      "algorithm": "DDPG",
+      "entry": "src/test/test_ddpg.py::BipedalWalker_ddpg_test",
+      "gif": "docs/pic/DDPG_BipedalWalker.gif",
+      "seed": 42,
+      "network": {
+        "actor_hidden_layers": [
+          128,
+          64
+        ],
+        "critic_hidden_layers": [
+          128,
+          64
+        ],
+        "action_bound": 1.0
+      },
+      "preprocessing": {
+        "observation": "none"
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/DDPG_BipedalWalker-v3_test_actor-0.ckpt",
+          "sha256": "ace28209820cf746e4511f80f7a6981449d7becb8e60e4589e3856e1aecc95cc"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "td3-bipedalwalkerhardcore-v3",
+      "environment": "BipedalWalkerHardcore-v3",
+      "algorithm": "TD3",
+      "entry": "src/test/test_TD3.py::BipedalWalkerHardcore_TD3_test",
+      "gif": "docs/pic/TD3_perf_new.gif",
+      "seed": 42,
+      "network": {
+        "actor_hidden_layers": [
+          200,
+          200
+        ],
+        "critic_hidden_layers": [
+          200,
+          200
+        ]
+      },
+      "preprocessing": {
+        "observation": "none"
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/TD3_BipedalWalkerHardcore-v3_test_actor-3GPU.ckpt",
+          "sha256": "69c42dc1accd919c0ee21c606c18d1e52aa587ed7dde67ee0496ebe5e9d760b2"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "sac-reacher-v4",
+      "environment": "Reacher-v4",
+      "algorithm": "SAC",
+      "entry": "src/test/test_sac.py::sac_Reacher_v4_test",
+      "gif": "docs/pic/SAC_Reacher-v4.gif",
+      "seed": null,
+      "network": {
+        "actor_hidden_layers": [
+          200,
+          200
+        ],
+        "critic_hidden_layers": [
+          200,
+          200
+        ],
+        "action_bound": 1.0
+      },
+      "preprocessing": {
+        "observation": "none",
+        "evaluation_seed": "play_without_seed=True"
+      },
+      "status": "missing",
+      "artifacts": [],
+      "expected_checkpoint": "src/test/test_models/SAC_Reacher-v4_test_actor-0.ckpt",
+      "missing_reason": "历史入口引用的 SAC_Reacher-v4_test_actor-0.ckpt 未纳入仓库。"
+    },
+    {
+      "id": "sac-pusher-v4",
+      "environment": "Pusher-v4",
+      "algorithm": "SAC",
+      "entry": "src/test/test_sac.py::sac_Pusher_v4_test",
+      "gif": "docs/pic/SAC_Pusher-v4.gif",
+      "seed": null,
+      "network": {
+        "actor_hidden_layers": [
+          256,
+          256
+        ],
+        "critic_hidden_layers": [
+          256,
+          256
+        ],
+        "action_bound": 2.0
+      },
+      "preprocessing": {
+        "observation": "none",
+        "evaluation_seed": "play_without_seed=True"
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/SAC_Pusher-v4_test_actor-3.ckpt",
+          "sha256": "6740a663909b9621da014ab05250cec1b563ed1dadac68f3b46510ecae094ec1"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "td3-carracing-v2",
+      "environment": "CarRacing-v2",
+      "algorithm": "TD3",
+      "entry": "src/test/test_TD3.py::CarRacing_TD3_test",
+      "gif": "docs/pic/TD3_CarRacing-v2.gif",
+      "seed": 42,
+      "network": {
+        "architecture": "shared CNN",
+        "actor_hidden_layers": [
+          128
+        ],
+        "critic_hidden_layers": [
+          128
+        ]
+      },
+      "preprocessing": {
+        "wrapper": "CarV2SkipFrame",
+        "skip": 5,
+        "grayscale": true,
+        "shape": 84,
+        "num_stack": 4
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/TD3_CarRacing-v2_test2-3/TD3_actor.ckpt",
+          "sha256": "e3f95ba0b0ee4eeea89271dc613abd2e65da75c9fd08d161bd8c7a4c8f356a77"
+        },
+        {
+          "path": "src/test/test_models/TD3_CarRacing-v2_test2-3/TD3_critic.ckpt",
+          "sha256": "303f27cf0a0210f271815240242221197a1e5bafc415054a1e8b66bff9399092"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "td3-invertedpendulum-v4",
+      "environment": "InvertedPendulum-v4",
+      "algorithm": "TD3",
+      "entry": "src/test/test_TD3.py::InvertedPendulum_TD3_test",
+      "gif": "docs/pic/TD3_InvertedPendulum-v4.gif",
+      "seed": 42,
+      "network": {
+        "actor_hidden_layers": [
+          200,
+          200
+        ],
+        "critic_hidden_layers": [
+          200,
+          200
+        ]
+      },
+      "preprocessing": {
+        "observation": "none"
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/TD3_InvertedPendulum-v4_test1.ckpt/TD3_actor.ckpt",
+          "sha256": "7c9985972d3e0985e9c34cf40bd1724a31050d621560b60bb43c0410c3a17a5b"
+        },
+        {
+          "path": "src/test/test_models/TD3_InvertedPendulum-v4_test1.ckpt/TD3_critic.ckpt",
+          "sha256": "20cb5c954a164af0ba2d45e3e2451db96c7eb2cd310c76d47bd7983596813e3f"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo-halfcheetah-v4",
+      "environment": "HalfCheetah-v4",
+      "algorithm": "PPO",
+      "entry": "src/test/test_ppo.py::HalfCheetah_v4_ppo_test",
+      "gif": "docs/pic/PPO_HalfCheetah-v4.gif",
+      "seed": 42,
+      "network": {
+        "actor_hidden_layers": [
+          256,
+          256
+        ],
+        "critic_hidden_layers": [
+          256,
+          256
+        ],
+        "actor_bound": 1.0
+      },
+      "preprocessing": {
+        "training_environment": "forward_reward_weight=2.0",
+        "evaluation_environment": "default"
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO_HalfCheetah-v4_test1/PPO_actor.ckpt",
+          "sha256": "c4c3cf6b530b6fd175bf8949ec5ca4e7df32aad26befc24d1af70e6b49fedd01"
+        },
+        {
+          "path": "src/test/test_models/PPO_HalfCheetah-v4_test1/PPO_critic.ckpt",
+          "sha256": "a096bf90b69e901ba93e58e88f10c7453996b27843ba732001d42661268aa2ce"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo2-breakout-v5",
+      "environment": "ALE/Breakout-v5",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo_atari.py::Breakout_v5_ppo2_test",
+      "gif": "docs/pic/PPO2_Breakout_v5.gif",
+      "seed": 202404,
+      "network": {
+        "architecture": "shared CleanRL CNN",
+        "actor_hidden_layers": [
+          512,
+          256
+        ],
+        "critic_hidden_layers": [
+          512,
+          128
+        ]
+      },
+      "preprocessing": {
+        "skip": 4,
+        "resize_inner_area": true,
+        "episodic_life": true,
+        "clip_reward": true,
+        "max_no_reward_count": 120
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO2_ALE-Breakout-v5-2/PPO_shared_agent.ckpt",
+          "sha256": "5b9a94f8b29646f5a4f06749ac3be5341d257e7b225713886656ac6723f2a1cd"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo2-doubledunk-v5",
+      "environment": "ALE/DoubleDunk-v5",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo_atari.py::DoubleDunk_v5_ppo2_test",
+      "gif": "docs/pic/PPO2_DoubleDunk_v5.gif",
+      "seed": 202502,
+      "network": {
+        "architecture": "large shared CleanRL CNN",
+        "actor_hidden_layers": [
+          512
+        ],
+        "critic_hidden_layers": [
+          512,
+          256,
+          128
+        ]
+      },
+      "preprocessing": {
+        "skip": 1,
+        "cut_slices": [
+          [
+            30,
+            190
+          ]
+        ],
+        "grayscale": true,
+        "shape": 96,
+        "num_stack": 10,
+        "fire": false,
+        "clear_ball_reward": 0.01,
+        "max_no_reward_count": 1088
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO2_ALE-DoubleDunk-v5-1/PPO_shared_agent.ckpt",
+          "sha256": "0680ba8439745ac67719b9558b6fe0a127e97ea7b8f10c912969fef600612ba1"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "ppo2-galaxian-v5",
+      "environment": "ALE/Galaxian-v5",
+      "algorithm": "PPO2",
+      "entry": "src/test/test_ppo_atari.py::Galaxian_v5_ppo2_test",
+      "gif": "docs/pic/PPO2_Galaxian_v5.gif",
+      "seed": 202504,
+      "network": {
+        "architecture": "shared CleanRL CNN",
+        "actor_hidden_layers": [
+          1024
+        ],
+        "critic_hidden_layers": [
+          1024,
+          256,
+          128
+        ]
+      },
+      "preprocessing": {
+        "skip": 4,
+        "grayscale": true,
+        "shape": 84,
+        "num_stack": 8,
+        "fire": true,
+        "clip_reward": true,
+        "max_no_reward_count": 688
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/PPO2_ALE-Galaxian-v5-1/PPO_shared_agent.ckpt",
+          "sha256": "cf481f819f70d4b9f6bf859737c6b9a135f79d495866690d5f26fc2d5391a41d"
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "cql-walker2d-v4-medium",
+      "environment": "Walker2d-v4",
+      "algorithm": "CQL",
+      "entry": "src/test/test_cql.py::cql_Walker2d_v4_medium_test",
+      "gif": "docs/pic/CQL_Walk2d-v4.gif",
+      "seed": null,
+      "network": {
+        "actor_hidden_layers": [
+          256,
+          256
+        ],
+        "critic_hidden_layers": [
+          256,
+          256
+        ]
+      },
+      "preprocessing": {
+        "dataset": "medium-v0",
+        "evaluation_seed": "play_without_seed=True"
+      },
+      "status": "available",
+      "artifacts": [
+        {
+          "path": "src/test/test_models/CQL-Walker2d-v4-medium.ckpt",
+          "sha256": "20691d0b03a171a1171d5cfa7cde04162b5c94912379e5d74d774865ff39baf1"
+        }
+      ],
+      "missing_reason": null
+    }
+  ]
+}

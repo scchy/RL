@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，并使用语义化版本。
 
+## [Unreleased]
+
+### 新增
+
+- 重构 README 首屏、品牌 Banner、算法地图和复杂环境实验回放。
+- 将文档迁移至 VitePress，支持中文搜索、MathJax、定制 SVG 流程图、移动端导航和 GitHub Pages 自动部署。
+- 启动 v0.3 复现矩阵：为 23 组历史结果建立机器可读清单，记录 32 个权重文件的 SHA-256，并显式标记 4 组缺失项。
+
 ## [0.2.0] - 2026-12-03
 
 ### 新增
