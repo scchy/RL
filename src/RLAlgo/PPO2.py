@@ -10,7 +10,6 @@ import typing as typ
 import numpy as np
 import numba
 from numba import prange
-import pandas as pd
 import torch
 import os
 from torch import nn

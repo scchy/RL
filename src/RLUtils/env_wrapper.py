@@ -11,7 +11,11 @@ import cv2
 import time 
 from torchvision import transforms
 from gymnasium.spaces import Box, Space
-from gymnasium.wrappers import FrameStack, LazyFrames, RecordEpisodeStatistics, NormalizeObservation
+from gymnasium.wrappers import RecordEpisodeStatistics, NormalizeObservation
+try:
+    from gymnasium.wrappers import FrameStack
+except ImportError:
+    from gymnasium.wrappers import FrameStackObservation as FrameStack
 from collections import deque
 from typing import List, Dict, Optional, Callable, Iterable, Tuple, Any, Sequence, Union
 from numpy.typing import NDArray

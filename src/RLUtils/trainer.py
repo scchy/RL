@@ -3,20 +3,48 @@ from .memory import replayBuffer, rolloutReplayBuffer
 from .state_util import Pendulum_dis_to_con
 import torch
 from tqdm.auto import tqdm
-import gymnasium as gym
 import numpy as np
-import wandb
 import copy
+import inspect
 from torch.optim.lr_scheduler import StepLR
 from collections import deque, Counter
-from datetime import datetime 
-from pynvml import (
-    nvmlDeviceGetHandleByIndex, nvmlInit, nvmlDeviceGetMemoryInfo, 
-    nvmlDeviceGetName,  nvmlShutdown, nvmlDeviceGetCount
-)
+from datetime import datetime
+
+try:
+    import wandb
+except ImportError:
+    wandb = None
+
+
+def _require_wandb():
+    if wandb is None:
+        raise ImportError("Weights & Biases logging requires `pip install toyRL[logging]`.")
+
+
+def _update_agent(agent, samples, wandb_flag):
+    parameters = inspect.signature(agent.update).parameters
+    accepts_wandb = "wandb" in parameters or any(
+        parameter.kind == inspect.Parameter.VAR_KEYWORD
+        for parameter in parameters.values()
+    )
+    if accepts_wandb:
+        return agent.update(samples, wandb=wandb if wandb_flag else None)
+    return agent.update(samples)
 
 
 def cuda_mem():
+    try:
+        from pynvml import (
+            nvmlDeviceGetCount,
+            nvmlDeviceGetHandleByIndex,
+            nvmlDeviceGetMemoryInfo,
+            nvmlDeviceGetName,
+            nvmlInit,
+            nvmlShutdown,
+        )
+    except ImportError as exc:
+        raise ImportError("GPU memory reporting requires `pip install toyRL[logging]`.") from exc
+
     # 21385MiB / 81920MiB
     fill = 0
     n = datetime.now()
@@ -80,8 +108,9 @@ def train_off_policy(env, agent ,cfg,
                      done_fix_flag=False
                      ):
     if wandb_flag:
+        _require_wandb()
         wandb.login()
-        cfg_dict = cfg.__dict__
+        cfg_dict = cfg.to_dict()
         if step_lr_flag:
             cfg_dict['step_lr_flag'] = step_lr_flag
             cfg_dict['step_lr_kwargs'] = step_lr_kwargs
@@ -156,10 +185,7 @@ def train_off_policy(env, agent ,cfg,
             # buffer update
             if (len(buffer) >= cfg.off_minimal_size) and (tt_steps % update_every == 0):
                 samples = buffer.sample(cfg.sample_size)
-                try:
-                    agent.update(samples, wandb=wandb if wandb_flag else None)
-                except Exception as e:
-                    agent.update(samples)
+                _update_agent(agent, samples, wandb_flag)
 
             if (episode_rewards >= cfg.max_episode_rewards) or (steps >= cfg.max_episode_steps):
                 drop_flag = True
@@ -279,8 +305,9 @@ def train_on_policy(env, agent, cfg,
                     **kwargs
                     ):
     if wandb_flag:
+        _require_wandb()
         wandb.login()
-        cfg_dict = cfg.__dict__
+        cfg_dict = cfg.to_dict()
         if step_lr_flag:
             cfg_dict['step_lr_flag'] = step_lr_flag
             cfg_dict['step_lr_kwargs'] = step_lr_kwargs
@@ -372,18 +399,12 @@ def train_on_policy(env, agent, cfg,
             online_collect_deque_list.append(buffer_.buffer)
             update_flag = True
         elif(online_collect_flag and online_collect_count >= online_collect_nums):
-            try:
-                update_flag = agent.update(online_collect_deque_list, wandb=wandb if wandb_flag else None)
-            except Exception as e:
-                update_flag = agent.update(online_collect_deque_list)
+            update_flag = _update_agent(agent, online_collect_deque_list, wandb_flag)
             online_collect_count = 0
             online_collect_deque_list = []
             # print('collect training')
         else:
-            try:
-                update_flag = agent.update(buffer_.buffer, wandb=wandb if wandb_flag else None)
-            except Exception as e:
-                update_flag = agent.update(buffer_.buffer)
+            update_flag = _update_agent(agent, buffer_.buffer, wandb_flag)
 
         if step_lr_flag:
             schedule.step()
@@ -470,8 +491,9 @@ def ppo2_train(envs, agent, cfg,
     test_env = copy.deepcopy(envs.envs[0]) if ply_env is None else ply_env
     env_id = str(test_env).split('>')[0].split('<')[-1]
     if wandb_flag:
+        _require_wandb()
         wandb.login()
-        cfg_dict = cfg.__dict__
+        cfg_dict = cfg.to_dict()
         if step_lr_flag:
             cfg_dict['step_lr_flag'] = step_lr_flag
             cfg_dict['step_lr_kwargs'] = step_lr_kwargs
@@ -691,8 +713,9 @@ def acer_train_off_policy(
         T=getattr(cfg, "T", 1.0), weight_sample=getattr(cfg, "weight_sample", True))
     env_id = str(env).split('>')[0].split('<')[-1]
     if wandb_flag:
+        _require_wandb()
         wandb.login()
-        cfg_dict = cfg.__dict__
+        cfg_dict = cfg.to_dict()
         algo = agent.__class__.__name__
         now_ = datetime.now().strftime('%Y%m%d__%H%M')
         wandb.init(

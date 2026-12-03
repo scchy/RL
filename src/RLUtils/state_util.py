@@ -1,13 +1,6 @@
 import gymnasium as gym
 import numpy as np
 import cloudpickle
-import envpool
-from .env_wrapper import (
-    baseSkipFrame, EpisodicLifeEnv, ClipRewardEnv, FireResetEnv, 
-    ResizeObservation, GrayScaleObservation, 
-    envPoolRecordEpisodeStatistics, 
-    spSyncVectorEnv, spFrameStack, doubleDunckSkipFrame
-)
 
 
 def make_env(env_id, obs_norm_trans_flag=False, reward_norm_trans_flag=False, gamma=0.99, render_mode=None, **kwargs):
@@ -52,6 +45,17 @@ def make_atari_env(env_id, episod_life=False, clip_reward=True, action_map=None,
                    double_dunk_clear_ball_reward=0.01,
                    **kwargs):
     def thunk():
+        from .env_wrapper import (
+            ClipRewardEnv,
+            EpisodicLifeEnv,
+            FireResetEnv,
+            GrayScaleObservation,
+            ResizeObservation,
+            baseSkipFrame,
+            doubleDunckSkipFrame,
+            spFrameStack,
+        )
+
         env = gym.make(env_id, **kwargs)
         env = gym.wrappers.RecordEpisodeStatistics(env)
         if 'DoubleDunk-v5' in env_id and double_dunk: 
@@ -77,7 +81,12 @@ def make_atari_env(env_id, episod_life=False, clip_reward=True, action_map=None,
             env = GrayScaleObservation(env, resie_inner_area=resize_inner_area)
 
         env = ResizeObservation(env, shape=shape, resie_inner_area=resize_inner_area, gray_flag=gray_flag)
-        stack_func = gym.wrappers.FrameStack  if gray_flag else spFrameStack
+        stack_func = (
+            getattr(gym.wrappers, "FrameStack", None)
+            or gym.wrappers.FrameStackObservation
+            if gray_flag
+            else spFrameStack
+        )
         env = stack_func(env, stack_num)
         return env
     return thunk
@@ -118,6 +127,15 @@ def make_envpool_atria(
         use_fire_reset (bool): whether to use fire-reset wrapper, default to True.
         full_action_space (bool): whether to use full action space of ALE of 18 actions, default to False.
     """
+    try:
+        import envpool
+    except ImportError as exc:
+        raise ImportError(
+            "EnvPool is required for make_envpool_atria; install it with `pip install toyRL[envpool]`."
+        ) from exc
+
+    from .env_wrapper import envPoolRecordEpisodeStatistics
+
     envs = envpool.make(
         env_id,
         env_type="gymnasium",
@@ -133,6 +151,14 @@ def make_envpool_atria(
     envs = envPoolRecordEpisodeStatistics(envs, max_no_reward_count=max_no_reward_count)
     assert isinstance(envs.action_space, gym.spaces.Discrete), "only discrete action space is supported"
     return envs
+
+
+def __getattr__(name):
+    if name == "spSyncVectorEnv":
+        from .env_wrapper import spSyncVectorEnv
+
+        return spSyncVectorEnv
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def Pendulum_dis_to_con(discrete_action, env, action_dim):  # 离散动作转回连续的函数

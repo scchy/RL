@@ -6,7 +6,6 @@
 import copy
 import typing as typ
 import numpy as np
-import pandas as pd
 from collections import deque
 import torch
 from torch import nn
@@ -103,7 +102,7 @@ class VANet(nn.Module):
         adv = self.adv_header(x)
         v = self.v_header(x)
         # Q值由V值和A值计算得到 fix Problem of  non-identifiablility
-        Q = v + adv - adv.mean().view(-1, 1)  
+        Q = v + adv - adv.mean(dim=1, keepdim=True)
         return Q
 
     def complete(self, lr):
@@ -188,7 +187,7 @@ class SACPolicyNet(nn.Module):
             return action * self.action_bound, None
         # 计算tanh_normal分布的对数概率密度
         log_prob = dist.log_prob(normal_sample)
-        log_prob = log_prob - torch.log(1 - torch.tanh(action).pow(2) + 1e-7)
+        log_prob = log_prob - torch.log(1 - action.pow(2) + 1e-7)
         if len(log_prob.shape) >= 2:
             log_prob = log_prob.sum(1, keepdim=True)
         return  action * self.action_bound, log_prob
@@ -263,8 +262,8 @@ class TD3CNNPolicyNet(nn.Module):
         print('action_bound=',action_bound)
         self.action_bound = action_bound
         if self.low_high_flag:
-            self.action_high = torch.FloatTensor(action_bound.action_space.low)
-            self.action_low = torch.FloatTensor(action_bound.action_space.high)
+            self.action_high = torch.FloatTensor(action_bound.action_space.high)
+            self.action_low = torch.FloatTensor(action_bound.action_space.low)
         # self.cnn_feature = nn.Sequential(
         #     nn.Conv2d(in_channels=4, out_channels=16, kernel_size=8, stride=4),
         #     nn.ReLU(),

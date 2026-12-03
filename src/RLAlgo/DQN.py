@@ -1,154 +1,137 @@
-
-
-import typing as typ
-import numpy as np
-import pandas as pd
-from collections import deque
-import torch
-from torch import nn
-from torch.nn import functional as F
-from torch import optim
-from ._base_net import VANet, QNet, CNNQNet
 import copy
 import os
+from pathlib import Path
+from typing import List, Optional, Sequence, Union
+
+import numpy as np
+import torch
+from torch import nn, optim
+
+from ._base_net import CNNQNet, QNet, VANet
+
 
 class DQN:
-    """
-    仅支持离散action
-    """
-    def __init__(self, 
-                state_dim: int,
-                hidden_layers_dim: typ.List[int],
-                action_dim: int,
-                learning_rate: float,
-                gamma: float,
-                epsilon: float=0.05,
-                target_update_freq: int=1,
-                device: typ.AnyStr='cpu',
-                dqn_type: typ.AnyStr='DQN',
-                epsilon_start: float = None,
-                epsilon_decay_steps: int = None
-                ):
-        self.epsilon_start = epsilon_start
-        self.epsilon_end = epsilon
-        self.epsilon_decay_steps = epsilon_decay_steps
-        self.epsilon_range = (epsilon_start - epsilon) if epsilon_start is not None else None
-        print(f'self.epsilon_range={self.epsilon_range}')
-        self.action_dim = action_dim
-        if  'DuelingDQN' in dqn_type:
-            self.q = VANet(state_dim, hidden_layers_dim, action_dim).to(device)
-        elif "CNN" in dqn_type:
-            self.q = CNNQNet(state_dim, hidden_layers_dim, action_dim).to(device)
-        else: 
-            self.q = QNet(state_dim, hidden_layers_dim, action_dim).to(device)
+    """Deep Q-Network with optional Double and Dueling variants."""
 
-        self.target_q = copy.deepcopy(self.q)
+    def __init__(
+        self,
+        state_dim: int,
+        hidden_layers_dim: List[int],
+        action_dim: int,
+        learning_rate: float,
+        gamma: float,
+        epsilon: float = 0.05,
+        target_update_freq: int = 1,
+        device: Union[str, torch.device] = "cpu",
+        dqn_type: str = "DQN",
+        epsilon_start: Optional[float] = None,
+        epsilon_decay_steps: Optional[int] = None,
+    ) -> None:
+        if not 0 <= epsilon <= 1:
+            raise ValueError("epsilon must be between 0 and 1")
+        if epsilon_start is not None:
+            if not 0 <= epsilon_start <= 1:
+                raise ValueError("epsilon_start must be between 0 and 1")
+            if epsilon_decay_steps is None or epsilon_decay_steps <= 0:
+                raise ValueError("epsilon_decay_steps must be positive when epsilon_start is set")
+        if target_update_freq <= 0:
+            raise ValueError("target_update_freq must be greater than 0")
+
+        self.action_dim = action_dim
+        self.device = torch.device(device)
+        self.dqn_type = dqn_type
+        variant = dqn_type.lower()
+        network_cls = QNet
+        if "duelingdqn" in variant:
+            network_cls = VANet
+        elif "cnn" in variant:
+            network_cls = CNNQNet
+        self.q = network_cls(state_dim, hidden_layers_dim, action_dim).to(self.device)
+        self.target_q = copy.deepcopy(self.q).to(self.device)
+
         self.cost_func = nn.MSELoss()
         self.learning_rate = learning_rate
         self.opt = optim.Adam(self.q.parameters(), lr=learning_rate)
-        self.target_q.to(device)
-
         self.gamma = gamma
         self.epsilon = epsilon
+        self.epsilon_start = epsilon_start
+        self.epsilon_end = epsilon
+        self.epsilon_decay_steps = epsilon_decay_steps
+        self.epsilon_range = epsilon_start - epsilon if epsilon_start is not None else None
         self.target_update_freq = target_update_freq
-        self.device = device
-        self.dqn_type = dqn_type
         self.count = 1
         self.training = True
         self.train()
 
-    def train(self):
+    def train(self) -> None:
         self.training = True
         self.q.train()
-        self.target_q.train()
+        self.target_q.eval()
 
-    def eval(self):
+    def eval(self) -> None:
         self.training = False
         self.q.eval()
         self.target_q.eval()
-    
-    def _epsilon_update(self):
-        # d ln(x) = 1/x
-        org_range = np.log(self.epsilon_decay_steps)
-        new_range = self.epsilon_range
-        reduce_ = np.log(self.count)/org_range * new_range
-        ep_now = self.epsilon_start - reduce_
-        if ep_now > self.epsilon_end:
-            return ep_now
-        return self.epsilon_end
+
+    def _epsilon_update(self) -> float:
+        progress = min(self.count / self.epsilon_decay_steps, 1.0)
+        return self.epsilon_start - progress * self.epsilon_range
 
     @torch.no_grad()
-    def policy(self, state):
+    def policy(self, state) -> int:
         if self.training and self.epsilon_range is not None:
             self.epsilon = self._epsilon_update()
         if self.training and np.random.random() < self.epsilon:
-            return np.random.randint(self.action_dim)
-        
-        try:
-            state = torch.FloatTensor(state[np.newaxis, ...]).to(self.device)
-        except Exception as e:
-            state = torch.stack(state._frames).float().to(self.device)
+            return int(np.random.randint(self.action_dim))
 
-        action = self.q(state)
-        return np.argmax(action.cpu().detach().numpy())
+        state_tensor = torch.as_tensor(
+            np.asarray(state), dtype=torch.float32, device=self.device
+        ).unsqueeze(0)
+        return int(self.q(state_tensor).argmax(dim=1).item())
 
-    def update(self, samples: deque):
+    def update(self, samples: Sequence[Sequence]) -> float:
+        if not samples:
+            raise ValueError("samples must not be empty")
         self.count += 1
-        # sample -> tensor
-        states, actions, rewards, next_states, done = zip(*samples)
-        states = torch.FloatTensor(np.array(states)).to(self.device)
-        actions = torch.Tensor(np.array(actions)).view(-1, 1).to(self.device)
-        rewards = torch.Tensor(np.array(rewards)).view(-1, 1).to(self.device)
-        next_states = torch.FloatTensor(np.array(next_states)).to(self.device)
-        done = torch.Tensor(np.array(done)).view(-1, 1).to(self.device)
-        
-        Q_s = self.q(states)
-        Q1_s = self.target_q(next_states)
-        # print(Q_s.shape, actions.shape)
-        Q_sa = Q_s.gather(1, actions.long())
-        # 下一状态最大值
-        if 'DoubleDQN' in self.dqn_type:
-            # a* = argmax Q(s_{t+1}, a; w)
-            max_action = self.q(next_states).max(1)[1].view(-1, 1)
-            # doubleDQN Q(s_{t+1}, a*; w')
-            max_Q1sa = Q1_s.gather(1, max_action)
-        else:
-            # simple method:  avoid bootstrapping 
-            max_Q1sa = Q1_s.max(1)[0].view(-1, 1)
-        
-        Q_target = rewards + self.gamma * max_Q1sa * (1 - done)
-        # MSELoss
-        loss = self.cost_func(Q_sa.float(), Q_target.float())
-        self.opt.zero_grad()
+        states, actions, rewards, next_states, dones = zip(*samples)
+        states = torch.as_tensor(np.asarray(states), dtype=torch.float32, device=self.device)
+        actions = torch.as_tensor(np.asarray(actions), dtype=torch.long, device=self.device).view(-1, 1)
+        rewards = torch.as_tensor(np.asarray(rewards), dtype=torch.float32, device=self.device).view(-1, 1)
+        next_states = torch.as_tensor(
+            np.asarray(next_states), dtype=torch.float32, device=self.device
+        )
+        dones = torch.as_tensor(np.asarray(dones), dtype=torch.float32, device=self.device).view(-1, 1)
+
+        q_sa = self.q(states).gather(1, actions)
+        with torch.no_grad():
+            target_next_q = self.target_q(next_states)
+            if "doubledqn" in self.dqn_type.lower():
+                next_actions = self.q(next_states).argmax(dim=1, keepdim=True)
+                max_next_q = target_next_q.gather(1, next_actions)
+            else:
+                max_next_q = target_next_q.max(dim=1, keepdim=True).values
+            q_target = rewards + self.gamma * max_next_q * (1 - dones)
+
+        loss = self.cost_func(q_sa, q_target)
+        self.opt.zero_grad(set_to_none=True)
         loss.backward()
-        if 'CNN' in self.dqn_type:
-            for n, p in self.q.cnn_feature[0].named_parameters():
-                g_sum = p.grad.sum()
-                if g_sum > -0.05 and g_sum < 0.05:
-                    print(f"\loss={loss:.5f} self.q.cnn_feature[0] grad.sum={g_sum:.5f}")
-                break
         self.opt.step()
         if self.count % self.target_update_freq == 0:
-            self.target_q.load_state_dict(
-                self.q.state_dict()
-            )
+            self.target_q.load_state_dict(self.q.state_dict())
+        return float(loss.detach().cpu())
 
-    def save_model(self, file_path):
-        if not os.path.exists(file_path):
-            os.makedirs(file_path)
+    def save_model(self, file_path: Union[str, os.PathLike]) -> None:
+        output_dir = Path(file_path)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        checkpoint = output_dir / "q_net.ckpt"
+        temporary = output_dir / ".q_net.ckpt.tmp"
+        torch.save(self.q.state_dict(), temporary)
+        os.replace(temporary, checkpoint)
 
-        q_f = os.path.join(file_path, 'q_net.ckpt')
-        torch.save(self.q.state_dict(), q_f)
-
-    def load_model(self, file_path):
-        q_f = os.path.join(file_path, 'q_net.ckpt')
-        try: 
-            self.target_q.load_state_dict(torch.load(q_f))
-            self.q.load_state_dict(torch.load(q_f))
-        except Exception as e:
-            self.target_q.load_state_dict(torch.load(q_f, map_location='cpu'))
-            self.q.load_state_dict(torch.load(q_f, map_location='cpu'))
-
+    def load_model(self, file_path: Union[str, os.PathLike]) -> None:
+        checkpoint = Path(file_path) / "q_net.ckpt"
+        state_dict = torch.load(checkpoint, map_location=self.device, weights_only=True)
+        self.q.load_state_dict(state_dict)
+        self.target_q.load_state_dict(state_dict)
         self.q.to(self.device)
         self.target_q.to(self.device)
-        self.opt = optim.Adam(self.q.parameters(), lr=self.learning_rate)
