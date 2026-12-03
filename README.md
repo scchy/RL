@@ -43,6 +43,15 @@ python examples/quickstart_dqn.py --device cuda --episodes 200
 
 更多参数见 `python examples/quickstart_dqn.py --help`。
 
+## 发布与容器
+
+- [GitHub Releases](https://github.com/scchy/RL/releases)：wheel 与源码包。
+- [GHCR 容器包](https://github.com/scchy/RL/pkgs/container/astral)：`linux/amd64`、CPU 版 PyTorch。
+
+```bash
+docker run --rm ghcr.io/scchy/astral:latest --device cpu --episodes 2 --eval-episodes 0
+```
+
 ## 文档与实验
 
 - [在线学习文档](https://scchy.github.io/RL/)

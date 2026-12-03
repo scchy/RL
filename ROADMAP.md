@@ -36,6 +36,7 @@ Star 数量不作为工程验收指标。每个版本必须同时具备可运行
 - ToyRL 品牌升级为 AstraRL，保留原导入路径。
 - 为旧 SAC、PPO、TD3 CNN、共享 PPO CNN 增加显式结构适配。
 - 真实历史权重加载和推理测试进入 CI。
+- 通过标签自动创建 GitHub Release，并发布 GHCR 容器包。
 
 验收：
 
