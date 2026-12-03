@@ -1,3 +1,3 @@
-include LICENSE README.md AGENTS.md CONTRIBUTING.md CHANGELOG.md ROADMAP.md SECURITY.md CODE_OF_CONDUCT.md
+include LICENSE README.md AGENTS.md CONTRIBUTING.md CHANGELOG.md ROADMAP.md DESIGN.md SECURITY.md CODE_OF_CONDUCT.md
 recursive-include examples *.py
 recursive-include tests *.py

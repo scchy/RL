@@ -45,4 +45,6 @@ dist/
 
 # Local experiments and OS metadata
 runs/
+_tmp_code/
+_tmp_docs/
 .DS_Store
