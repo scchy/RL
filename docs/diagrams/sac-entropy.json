@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {"title": "SAC：奖励、熵与稳定更新", "locale": "zh-CN", "visual_preset": "editorial", "quality_profile": "showcase", "output": "docs/public/diagrams/sac-entropy.html"},
+  "lanes": [{"id": "critic", "label": "双 Critic 价值评估"}, {"id": "actor", "label": "Actor 策略学习"}, {"id": "entropy", "label": "自动熵调节"}],
+  "mainPath": ["twins", "soft_value", "actor_objective", "entropy_objective"],
+  "nodes": [
+    {"id": "twins", "lane": "critic", "col": 0, "type": "database", "label": "两个 Q 网络取最小值", "sublabel": "min(Q₁, Q₂)，降低高估"},
+    {"id": "soft_value", "lane": "critic", "col": 1, "type": "database", "label": "软价值目标", "sublabel": "Q − α log π"},
+    {"id": "actor_objective", "lane": "actor", "col": 2, "type": "backend", "label": "重参数化更新策略", "sublabel": "最大化 Q − α log π"},
+    {"id": "entropy_objective", "lane": "entropy", "col": 3, "type": "security", "label": "调节 α 接近目标熵", "sublabel": "兼顾回报与探索"}
+  ],
+  "edges": [
+    {"from": "twins", "to": "soft_value", "variant": "emphasis"},
+    {"from": "soft_value", "to": "actor_objective", "variant": "emphasis"},
+    {"from": "actor_objective", "to": "entropy_objective", "variant": "emphasis"},
+    {"from": "entropy_objective", "to": "soft_value", "label": "更新 α", "variant": "dashed", "role": "return"}
+  ]
+}

@@ -1,4 +1,13 @@
-## Reinforcement Learning with Deep Energy-Based Policies
+# Soft Q-Learning：从软价值到 SAC
+
+Soft Q-Learning 把熵引入价值估计，让策略不只追求确定性的最大 Q 值，而是学习带温度的软策略。它提供了 SAC 的理论起点，但连续动作下直接处理 Boltzmann 分布并不方便。
+
+阅读时先区分：
+
+- **Soft Q-Learning**：侧重软价值函数和能量形式策略；
+- **SAC**：显式使用随机 Actor，通过重参数化和自动温度调节实现最大熵控制。
+
+理解这条演进关系后，再读 [SAC](./13-基于策略的离线算法SAC.md) 会更容易看出“软价值目标”与“自动调节 $\alpha$”分别解决了什么。
 
 paper Link: 
 - [Reinforcement Learning with Deep Energy-Based Policies](https://arxiv.org/abs/1702.08165)

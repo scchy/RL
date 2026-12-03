@@ -1,5 +1,33 @@
-# 基于价值的深度强化学习方法
-## 7.1 doubleDQN实践(Pendulum-v1)
+# DQN、Double DQN 与 Dueling DQN
+
+DQN 用神经网络估计每个离散动作的 Q 值，再把“下一状态的最大价值”写进 TD target。Double DQN 和 Dueling DQN 都用于改善训练，但解决的不是同一个问题：
+
+- **Double DQN**：解耦动作选择与动作估值，缓解最大化带来的高估。
+- **Dueling DQN**：把状态价值 $V(s)$ 与动作优势 $A(s,a)$ 分开建模，再合并成 Q 值。
+
+![DQN、Double DQN 与 Dueling DQN 的差异](/diagrams/dqn-variants.svg)
+
+## 先读这三点
+
+| 变体 | 谁选择下一动作 | 谁评估该动作 | 关键区别 |
+| --- | --- | --- | --- |
+| DQN | 目标网络 | 目标网络 | 同一个最大化过程容易放大估计误差 |
+| Double DQN | 在线网络 | 目标网络 | 选择与估值解耦，TD target 更保守 |
+| Dueling DQN | 由合并后的 Q 网络决定 | 由合并后的 Q 网络决定 | 改网络结构，不改变 TD target 的计算逻辑 |
+
+Dueling 的合并方式为：
+
+$$Q(s,a)=V(s)+A(s,a)-\frac{1}{|A|}\sum_{a'}A(s,a')$$
+
+减去平均优势可以避免 $V$ 与 $A$ 在优化中不可识别。它并不会自动解决所有高估问题，因此实际项目中仍可与 Double DQN、目标网络一起使用。
+
+**对照源码**：当前实现位于 [`src/RLAlgo/DQN.py`](https://github.com/scchy/RL/blob/main/src/RLAlgo/DQN.py)，重点看 `update` 中的 `next_actions`、`target_next_q` 与 `q_target`。第一次运行则先看[官方快速开始](../quickstart.md)。
+
+---
+
+以下内容保留为历史实践记录，包含 Pendulum 与早期独立脚本。接口和依赖以当前 `src/RLAlgo/DQN.py` 与 `pyproject.toml` 为准。
+
+## 7.1 Double DQN 实践（Pendulum-v1）
 
 > 完整代码 [Github: Doubledqn_lr](https://github.com/scchy/RL/blob/main/projects/DDQN_Pendulum-v0/Doubledqn_lr.py)  
 > 完整代码 [Github: Duelingdqn_lr](https://github.com/scchy/RL/blob/main/projects/DDQN_Pendulum-v0/Duelingdqn_lr.py)

@@ -1,4 +1,15 @@
+# Offline RL 与 CQL：没有在线试错，如何避免高估
 
+离线 RL 只能使用预先收集的固定数据集，不能在训练时继续询问环境“换个动作会怎样”。这使分布外（OOD）动作的价值估计成为核心风险：如果模型给没见过的动作一个过高 Q 值，策略就可能主动选择错误动作。
+
+先区分两个概念：
+
+- **Off-policy**：可以用旧策略、经验回放等数据训练，但仍能继续与环境交互。
+- **Offline RL**：只能使用固定数据集，训练期间没有新的在线交互。
+
+CQL 的处理思路很直接：在普通 Bellman 误差之外，压低采样动作（尤其是 OOD 动作）的 Q 值，同时保留数据集中真实动作的相对价值，让估计更保守。
+
+阅读顺序建议：先看 OOD 高估 → 再看 CQL 正则项 → 最后对照 [`src/RLAlgo/batchRL/cql.py`](https://github.com/scchy/RL/blob/main/src/RLAlgo/batchRL/cql.py) 和 [Walker2d 历史实验与检查点清单](https://github.com/scchy/RL/blob/main/src/test/checkpoints.json)。
 
 # 一、什么是OfflineRL
 

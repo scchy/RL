@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {"title": "PPO-Clip 如何限制策略更新", "locale": "zh-CN", "visual_preset": "editorial", "quality_profile": "showcase", "output": "docs/public/diagrams/ppo-clip.html"},
+  "lanes": [{"id": "positive", "label": "优势 A > 0：鼓励该动作"}, {"id": "negative", "label": "优势 A < 0：抑制该动作"}],
+  "mainPath": ["ratio_positive", "cap_positive", "objective_positive"],
+  "nodes": [
+    {"id": "ratio_positive", "lane": "positive", "col": 0, "type": "backend", "label": "概率比上升", "sublabel": "r(θ) = πθ / πθ_old"},
+    {"id": "cap_positive", "lane": "positive", "col": 1, "type": "security", "label": "截断上界", "sublabel": "min(r, 1 + ε)"},
+    {"id": "objective_positive", "lane": "positive", "col": 2, "type": "backend", "label": "鼓励有上限", "sublabel": "避免一步更新过大"},
+    {"id": "ratio_negative", "lane": "negative", "col": 0, "type": "backend", "label": "概率比下降", "sublabel": "r(θ) = πθ / πθ_old"},
+    {"id": "cap_negative", "lane": "negative", "col": 1, "type": "security", "label": "截断下界", "sublabel": "max(r, 1 − ε)"},
+    {"id": "objective_negative", "lane": "negative", "col": 2, "type": "backend", "label": "抑制有上限", "sublabel": "min 仍选择保守目标"}
+  ],
+  "edges": [
+    {"from": "ratio_positive", "to": "cap_positive", "variant": "emphasis"},
+    {"from": "cap_positive", "to": "objective_positive", "variant": "emphasis"},
+    {"from": "ratio_negative", "to": "cap_negative", "variant": "emphasis"},
+    {"from": "cap_negative", "to": "objective_negative", "variant": "emphasis"}
+  ]
+}

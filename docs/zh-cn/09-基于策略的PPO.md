@@ -1,6 +1,20 @@
-# 基于策略的PPO
+# PPO：用 Clip 给策略更新装上“限幅器”
 
-## 9.1 PPO简介
+策略梯度的回报信号已经告诉我们要往哪里更新，却没有告诉我们可以迈多大一步。更新太猛时，新策略可能突然偏离旧策略，之前采样的数据也随之失去参考价值。
+
+PPO 沿用 TRPO 限制策略变化的目标，但把复杂的约束求解简化为概率比截断。
+
+![PPO-Clip 在正负优势下如何限制策略更新](/diagrams/ppo-clip.svg)
+
+概率比定义为：
+
+$$r(\theta)=\frac{\pi_\theta(a|s)}{\pi_{\theta_{old}}(a|s)}$$
+
+当 $A>0$ 时，我们希望提高动作概率，但不让 $r(\theta)$ 无限制增大；当 $A<0$ 时，我们希望降低动作概率，也不让一步更新把概率压得过低。最终的 `min` 会选择更保守的目标。
+
+**对照源码**：[`src/RLAlgo/PPO.py`](https://github.com/scchy/RL/blob/main/src/RLAlgo/PPO.py) 是单环境实现，[`src/RLAlgo/PPO2.py`](https://github.com/scchy/RL/blob/main/src/RLAlgo/PPO2.py) 包含向量化、共享 CNN 与更多工程细节。需要先看策略梯度直觉时，回到[策略梯度与 REINFORCE](./06-基于价值的策略梯度.md)。
+
+## 9.1 PPO 简介
 
 TRPO(Trust Range Policy Optimate)算法每一步更新都需要大量的运算，于是便有其改进版本PPO在2017年被提出。PPO 基于 TRPO 的思想，但是其算法实现更加简单。TRPO 使用泰勒展开近似、共轭梯度、线性搜索等方法直接求解。<font color=darkred>PPO 的优化目标与 TRPO 相同，但 PPO 用了一些相对简单的方法来求解。具体来说, PPO 有两种形式，一是PPO-惩罚，二是PPO-截断，我们接下来对这两种形式进行介绍。</font>
 

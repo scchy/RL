@@ -61,16 +61,16 @@ export default defineConfig({
         text: '价值方法',
         collapsed: false,
         items: [
-          { text: '6. 策略梯度', link: '/zh-cn/06-基于价值的策略梯度' },
-          { text: '7. DQN、Double DQN 与 Dueling DQN', link: '/zh-cn/07-基于价值的DQN_DoubleDQN_DuelingDQN' },
-          { text: '8. 深度强化学习方法总结', link: '/zh-cn/08-基于价值的DRL方法总结' }
+          { text: '6. DQN、Double DQN 与 Dueling DQN', link: '/zh-cn/07-基于价值的DQN_DoubleDQN_DuelingDQN' },
+          { text: '7. 深度价值方法总结', link: '/zh-cn/08-基于价值的DRL方法总结' }
         ]
       },
       {
         text: '策略优化',
         collapsed: true,
         items: [
-          { text: '9. 置信域算法', link: '/zh-cn/09_1_置信域算法' },
+          { text: '8. 策略梯度与 REINFORCE', link: '/zh-cn/06-基于价值的策略梯度' },
+          { text: '9. 置信域与 TRPO', link: '/zh-cn/09_1_置信域算法' },
           { text: '10. PPO 与 Actor-Critic', link: '/zh-cn/09-基于策略的PPO' },
           { text: '11. PPO2', link: '/zh-cn/10-基于策略的PPO2' },
           { text: '12. DDPG', link: '/zh-cn/11-基于策略的离线算法DDPG' },

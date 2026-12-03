@@ -11,7 +11,15 @@ def test_vitepress_has_complete_configuration():
     assert "base: '/RL/'" in config
     assert "provider: 'local'" in config
     assert "md.use(mathjax3)" in config
-    for name in ("rl-route", "learning-timesteps", "offline-rl-decision"):
+    for name in (
+        "rl-route",
+        "learning-timesteps",
+        "offline-rl-decision",
+        "agent-loop",
+        "dqn-variants",
+        "ppo-clip",
+        "sac-entropy",
+    ):
         assert (DOCS_ROOT / "public" / "diagrams" / f"{name}.svg").is_file()
         assert (DOCS_ROOT / "diagrams" / f"{name}.json").is_file()
     assert (DOCS_ROOT / "public" / "logo.svg").is_file()
@@ -38,6 +46,10 @@ def test_navigation_local_links_exist():
             if target.startswith(("http://", "https://", "#", "mailto:")):
                 continue
             local_path = target.split("#", maxsplit=1)[0]
-            if not (document.parent / local_path).exists():
+            if local_path.startswith("/"):
+                candidate = DOCS_ROOT / "public" / local_path.lstrip("/")
+            else:
+                candidate = document.parent / local_path
+            if not candidate.exists():
                 missing.append(f"{name}: {target}")
     assert not missing, f"Missing documentation links: {missing}"

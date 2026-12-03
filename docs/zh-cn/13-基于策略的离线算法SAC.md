@@ -1,4 +1,16 @@
-# 基于策略的离线算法SAC
+# SAC：在回报之外，保留恰到好处的探索
+
+只追求当前估计的最高回报，策略可能过早变得确定，错过更好的动作。Soft Actor-Critic（SAC）把策略熵加入目标：既希望回报高，也希望保留合理随机性。
+
+![SAC 最大熵目标与 Actor-Critic 更新路径](/diagrams/sac-entropy.svg)
+
+可以把 SAC 的更新理解成三件事同时发生：
+
+1. 两个 Critic 取较小 Q 值，降低高估；
+2. Actor 在价值目标中减去 $\alpha\log\pi$，让高价值与探索共同决定更新；
+3. 自动调节温度 $\alpha$，让策略熵逐渐接近目标值，而不是手动固定探索强度。
+
+**对照源码**：[`src/RLAlgo/SAC.py`](https://github.com/scchy/RL/blob/main/src/RLAlgo/SAC.py) 中的 `calc_target` 对应软价值目标，`update` 依次完成双 Critic、Actor、温度 $\alpha$ 和目标网络的更新。
 
 ## 13.1 简介
 

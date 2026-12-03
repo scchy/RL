@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {"title": "DQN、Double DQN 与 Dueling DQN", "locale": "zh-CN", "visual_preset": "editorial", "quality_profile": "showcase", "output": "docs/public/diagrams/dqn-variants.html"},
+  "lanes": [{"id": "dqn", "label": "DQN"}, {"id": "double", "label": "Double DQN"}, {"id": "dueling", "label": "Dueling DQN"}],
+  "mainPath": ["online", "evaluate", "reduce_bias"],
+  "nodes": [
+    {"id": "online", "lane": "dqn", "col": 1, "type": "backend", "label": "目标网络选动作", "sublabel": "argmax Q_target"},
+    {"id": "evaluate", "lane": "dqn", "col": 2, "type": "database", "label": "目标网络估值", "sublabel": "Q_target(s′, a*)"},
+    {"id": "reduce_bias", "lane": "dqn", "col": 3, "type": "security", "label": "容易高估", "sublabel": "选择与估值耦合"},
+    {"id": "double_select", "lane": "double", "col": 1, "type": "backend", "label": "在线网络选动作", "sublabel": "argmax Q_online"},
+    {"id": "double_eval", "lane": "double", "col": 2, "type": "database", "label": "目标网络估值", "sublabel": "Q_target(s′, a*)"},
+    {"id": "double_benefit", "lane": "double", "col": 3, "type": "backend", "label": "降低高估", "sublabel": "选择动作与估值解耦", "icon": "success"},
+    {"id": "dueling_split", "lane": "dueling", "col": 1, "type": "backend", "label": "拆分状态价值与优势", "sublabel": "V(s) + A(s, a)"},
+    {"id": "dueling_merge", "lane": "dueling", "col": 2, "type": "database", "label": "均值归一化后合并", "sublabel": "Q = V + A − mean(A)"},
+    {"id": "dueling_benefit", "lane": "dueling", "col": 3, "type": "backend", "label": "更好地区分状态", "sublabel": "改变网络结构，而非 TD 目标", "icon": "success"}
+  ],
+  "edges": [
+    {"from": "online", "to": "evaluate", "variant": "emphasis"},
+    {"from": "evaluate", "to": "reduce_bias", "variant": "security"},
+    {"from": "double_select", "to": "double_eval", "variant": "emphasis"},
+    {"from": "double_eval", "to": "double_benefit", "variant": "emphasis"},
+    {"from": "dueling_split", "to": "dueling_merge", "variant": "emphasis"},
+    {"from": "dueling_merge", "to": "dueling_benefit", "variant": "emphasis"}
+  ]
+}

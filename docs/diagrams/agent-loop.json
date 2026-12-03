@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {"title": "智能体与环境的交互循环", "locale": "zh-CN", "visual_preset": "editorial", "quality_profile": "showcase", "output": "docs/public/diagrams/agent-loop.html"},
+  "lanes": [{"id": "agent", "label": "智能体 Agent"}, {"id": "environment", "label": "环境 Environment"}],
+  "mainPath": ["agent", "environment"],
+  "nodes": [
+    {"id": "agent", "lane": "agent", "col": 0, "type": "frontend", "label": "观察状态并选择动作", "sublabel": "π(aₜ | sₜ)"},
+    {"id": "environment", "lane": "environment", "col": 1, "type": "cloud", "label": "执行动作并发生转移", "sublabel": "P(sₜ₊₁ | sₜ, aₜ)"}
+  ],
+  "edges": [
+    {"from": "agent", "to": "environment", "label": "动作 aₜ", "variant": "emphasis"},
+    {"from": "environment", "to": "agent", "label": "新状态 sₜ₊₁ + 奖励 rₜ₊₁", "variant": "default", "role": "return", "route": "return-left"}
+  ]
+}

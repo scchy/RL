@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 610" role="img" aria-label="DQN、Double DQN 与 Dueling DQN 的差异">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity=".09"/></filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7c3aed"/></marker>
+  <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#94a3b8"/></marker>
+</defs>
+<rect width="1100" height="610" rx="18" fill="#f8fafc"/>
+<rect x="1" y="1" width="1098" height="608" rx="17" fill="none" stroke="#e2e8f0"/>
+<text x="38" y="100" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" letter-spacing="1" fill="#e11d48">DQN</text><g filter="url(#shadow)">
+  <rect x="265" y="65" width="210" height="105" rx="13" fill="#fff" stroke="#e11d48" stroke-opacity=".28"/>
+  <path d="M278 65H462" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+  <text x="281" y="92" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="650" fill="#0f172a">目标网络选动作</text>
+  <text x="281" y="115" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748b"></text>
+  <text x="463" y="83" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#e11d48"></text>
+</g><g filter="url(#shadow)">
+  <rect x="535" y="65" width="210" height="105" rx="13" fill="#fff" stroke="#e11d48" stroke-opacity=".28"/>
+  <path d="M548 65H732" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+  <text x="551" y="92" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="650" fill="#0f172a">目标网络估值</text>
+  <text x="551" y="115" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748b"></text>
+  <text x="733" y="83" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#e11d48"></text>
+</g><g filter="url(#shadow)">
+  <rect x="805" y="65" width="250" height="105" rx="13" fill="#fff" stroke="#e11d48" stroke-opacity=".28"/>
+  <path d="M818 65H1042" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+  <text x="821" y="92" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="650" fill="#0f172a">选择与估值耦合，容易高估</text>
+  <text x="821" y="115" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748b"></text>
+  <text x="1043" y="83" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#e11d48"></text>
+</g><path d="M475,117 L535,117" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrowGray)"/><path d="M745,117 L805,117" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrowGray)"/><text x="38" y="275" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" letter-spacing="1" fill="#059669">Double DQN</text><g filter="url(#shadow)">
+  <rect x="265" y="240" width="210" height="105" rx="13" fill="#fff" stroke="#059669" stroke-opacity=".28"/>
+  <path d="M278 240H462" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+  <text x="281" y="267" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="650" fill="#0f172a">在线网络选动作</text>
+  <text x="281" y="290" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748b"></text>
+  <text x="463" y="258" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#059669"></text>
+</g><g filter="url(#shadow)">
+  <rect x="535" y="240" width="210" height="105" rx="13" fill="#fff" stroke="#059669" stroke-opacity=".28"/>
+  <path d="M548 240H732" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+  <text x="551" y="267" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="650" fill="#0f172a">目标网络估值</text>
+  <text x="551" y="290" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748b"></text>
+  <text x="733" y="258" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#059669"></text>
+</g><g filter="url(#shadow)">
+  <rect x="805" y="240" width="250" height="105" rx="13" fill="#fff" stroke="#059669" stroke-opacity=".28"/>
+  <path d="M818 240H1042" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+  <text x="821" y="267" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="650" fill="#0f172a">解耦选择与估值，降低高估</text>
+  <text x="821" y="290" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748b"></text>
+  <text x="1043" y="258" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#059669"></text>
+</g><path d="M475,292 L535,292" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrowGray)"/><path d="M745,292 L805,292" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrowGray)"/><text x="38" y="450" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" letter-spacing="1" fill="#2563eb">Dueling DQN</text><g filter="url(#shadow)">
+  <rect x="265" y="415" width="210" height="105" rx="13" fill="#fff" stroke="#2563eb" stroke-opacity=".28"/>
+  <path d="M278 415H462" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <text x="281" y="442" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="650" fill="#0f172a">拆分 V(s) 与 A(s, a)</text>
+  <text x="281" y="465" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748b"></text>
+  <text x="463" y="433" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#2563eb"></text>
+</g><g filter="url(#shadow)">
+  <rect x="535" y="415" width="210" height="105" rx="13" fill="#fff" stroke="#2563eb" stroke-opacity=".28"/>
+  <path d="M548 415H732" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <text x="551" y="442" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="650" fill="#0f172a">均值归一化后合并</text>
+  <text x="551" y="465" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748b"></text>
+  <text x="733" y="433" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#2563eb"></text>
+</g><g filter="url(#shadow)">
+  <rect x="805" y="415" width="250" height="105" rx="13" fill="#fff" stroke="#2563eb" stroke-opacity=".28"/>
+  <path d="M818 415H1042" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <text x="821" y="442" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="650" fill="#0f172a">改变网络结构，而非 TD 目标</text>
+  <text x="821" y="465" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748b"></text>
+  <text x="1043" y="433" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#2563eb"></text>
+</g><path d="M475,467 L535,467" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrowGray)"/><path d="M745,467 L805,467" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrowGray)"/><rect x="50" y="540" width="1000" height="54" rx="12" fill="#eef2ff"/><text x="550" y="574" text-anchor="middle" font-family="Inter,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="600" fill="#4338ca">Double：在线网络负责“选”；Dueling：V + A − mean(A) 负责“算”</text></svg>
