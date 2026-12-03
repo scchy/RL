@@ -14,7 +14,7 @@ def test_docsify_has_one_complete_configuration():
 
 
 def test_navigation_local_links_exist():
-    navigation = ["README.md", "_coverpage.md", "_navbar.md", "_sidebar.md"]
+    navigation = ["README.md", "_coverpage.md", "_navbar.md", "_sidebar.md", "results.md"]
     missing = []
     for name in navigation:
         document = DOCS_ROOT / name
