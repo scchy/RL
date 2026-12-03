@@ -7,11 +7,9 @@ import typing as typ
 import numpy as np
 import torch
 import os
-from torch import nn
 from torch.nn import functional as F
 from ._base_net import PPOValueNet as valueNet
 from ._base_net import PPOPolicyBetaNet as policyNet
-import copy
 from torch import tensor
 from torch.utils.data import Dataset, DataLoader
 from functools import partial
@@ -145,6 +143,7 @@ class PPO:
         td_target = advantage + old_v
         # trick1: batch_normalize
         advantage = (advantage - torch.mean(advantage)) / (torch.std(advantage) + 1e-5)
+        advantage = advantage.view(-1)
         action_dists = self.actor.get_dist(state, self.action_bound)
         # 动作是正态分布
         old_log_probs = action_dists.log_prob(self._action_return(action))

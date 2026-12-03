@@ -9,7 +9,6 @@ from torch.distributions import Categorical, kl
 from collections import deque
 from tqdm.auto import tqdm
 from argparse import Namespace
-import matplotlib.pyplot as plt
 
 
 class PolicyNet(nn.Module):
@@ -56,10 +55,12 @@ class TRPO:
 
     @torch.no_grad()
     def policy(self, state):
-        """
+        r"""
         \pi(a|s)
         """
-        state = torch.tensor([state], dtype=torch.float).to(self.device)
+        state = torch.as_tensor(
+            np.asarray(state), dtype=torch.float32, device=self.device
+        ).unsqueeze(0)
         action_dist = self.actor(state)
         action = action_dist.sample()
         return action.item()
@@ -293,6 +294,8 @@ def train_on_policy(
 
 
 def plot_result(return_list, n_smooth=10, title=None):
+    import matplotlib.pyplot as plt
+
     plt.style.use('ggplot')
     smooth_avg = np.array([np.mean(return_list[max(0, e-n_smooth):e]) for e in range(1, len(return_list))])
     smooth_std = np.array([np.std(return_list[max(0, e-n_smooth):e]) for e in range(1, len(return_list))])

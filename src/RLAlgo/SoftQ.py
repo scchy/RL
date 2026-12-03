@@ -8,16 +8,13 @@
 import typing as typ
 import numpy as np
 import torch
-from torch import nn
-from torch.nn import functional as F
-from torch.distributions import Uniform 
 from ._base_net import DDPGValueNet as valueNet
 from ._base_net import SACPolicyNet as policyNet
 from copy import deepcopy
 
 
 class SQL:
-    """
+    r"""
     [Reinforcement Learning with Deep Energy-Based Policies](https://arxiv.org/abs/1702.08165)
     
     \theta: Q_{soft} & target Q_{soft}
@@ -95,8 +92,7 @@ class SQL:
         a_loss.backward()
         self.actor_opt.step()
 
-    def _SVG_update(self):
-        a = self.actor(state)
+    def _SVG_update(self, states):
         actions_fixed = self.actor(states, self.kernel_K_fixed)
         actions_updated = self.actor(states, self.kernel_K_updated)
         

@@ -6,7 +6,6 @@
 import typing as typ
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 from ._base_net import DDPGValueNet as valueNet
 from ._base_net import SACPolicyNet as policyNet

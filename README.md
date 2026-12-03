@@ -7,7 +7,7 @@
 ## 功能
 
 - 在线算法：DQN、Double DQN、Dueling DQN、DDPG、TD3、SAC、PPO、PPO2、A2C、TRPO。
-- 离线算法：CQL、IQL、Decision Transformer。
+- 离线算法：CQL、Decision Transformer；CS285 作业目录另含 IQL 实现。
 - 支持离散/连续控制、Atari 图像输入、向量环境与经验回放。
 - 默认固定 Python、NumPy 和 PyTorch 随机种子，支持 CPU/CUDA。
 - W&B、EnvPool、Atari 和离线数据依赖均为可选安装，不影响核心算法使用。
@@ -96,11 +96,11 @@ agent.save_model(cfg.save_path)
 ```bash
 pip install -e ".[dev]"
 pytest
-ruff check src/RLAlgo/DQN.py src/RLUtils/config.py src/RLUtils/memory.py tests examples
+ruff check src/RLAlgo src/RLUtils tests examples
 python -m build
 ```
 
-CI 在 Python 3.10、3.11 和 3.12 上执行相同检查。测试不需要 GPU、Atari ROM 或外部服务。
+CI 在 Python 3.10、3.11 和 3.12 上执行相同检查，并要求核心语句覆盖率不低于 40%。测试不需要 GPU、Atari ROM 或外部服务。
 
 ## 可复现性
 

@@ -10,10 +10,11 @@ import typing as typ
 import numpy as np
 import os
 import math
-from gymnasium.wrappers.normalize import RunningMeanStd
+try:
+    from gymnasium.wrappers.normalize import RunningMeanStd
+except ImportError:
+    from gymnasium.wrappers.stateful_observation import RunningMeanStd
 import torch
-from torch import nn
-from torch.nn import functional as F
 from .._base_net import DDPGValueNet as valueNet
 from .._base_net import SACPolicyNet as policyNet
 from copy import deepcopy
@@ -58,7 +59,7 @@ class CQL_H_SAC:
         if alpha_lr is None:
             self.alpha_lr = actor_lr
         self.log_alpha = torch.tensor(np.log(0.01), dtype=torch.float, requires_grad=True)
-        self.log_alpha_opt = torch.optim.Adam([self.log_alpha], lr=alpha_lr)
+        self.log_alpha_opt = torch.optim.Adam([self.log_alpha], lr=self.alpha_lr)
 
         self.actor = policyNet(state_dim, actor_hidden_layers_dim, action_dim, action_bound=CQL_kwargs.get('action_bound', 1.0)).to(device)
         self.critic_1 = valueNet(state_dim+action_dim, critic_hidden_layers_dim)

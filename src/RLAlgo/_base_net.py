@@ -3,10 +3,8 @@
 # Func: QNet 
 # reference: https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/
 # =================================================================================
-import copy
 import typing as typ
 import numpy as np
-from collections import deque
 import torch
 from torch import nn
 from torch.nn import functional as F

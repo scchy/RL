@@ -12,10 +12,7 @@ import typing as typ
 import numpy as np
 import torch 
 import os
-import torch.nn as nn
-import torch.nn.functional as F
 import torch.optim as optim
-import torch.multiprocessing as mp
 from torch.utils.data import Dataset, DataLoader
 from torch import tensor
 from ._base_net import ActorCriticorMLP
@@ -43,7 +40,7 @@ class memDataset(Dataset):
     
 
 class SEA2CER:
-    """ 
+    r"""
     Sample Efficient Actor-Critic with Experience Replay : adding experience replay to original A2C algrithm
     
     PaperIdea: A3C + ACER (Actor-Critic with Expirence Reply); on-policy -> off-policy

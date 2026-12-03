@@ -8,20 +8,16 @@ import gymnasium as gym
 import torch
 import numpy as np
 import cv2
-import time 
 from torchvision import transforms
 from gymnasium.spaces import Box, Space
-from gymnasium.wrappers import RecordEpisodeStatistics, NormalizeObservation
 try:
     from gymnasium.wrappers import FrameStack
 except ImportError:
     from gymnasium.wrappers import FrameStackObservation as FrameStack
-from collections import deque
-from typing import List, Dict, Optional, Callable, Iterable, Tuple, Any, Sequence, Union
+from typing import List, Dict, Optional, Callable, Iterable, Tuple, Any
 from numpy.typing import NDArray
 from gymnasium import Env
-from gymnasium.vector.utils import concatenate, create_empty_array, iterate
-from gymnasium.vector.vector_env import VectorEnv
+from gymnasium.vector.utils import concatenate
 from copy import deepcopy
 
 
@@ -212,8 +208,10 @@ class baseSkipFrame(gym.Wrapper):
         total_reward = 0
         for i in range(self._skip):
             obs, reward, terminated, truncated, info = self.env.step(action)
-            if i == self._skip - 2: self._obs_buffer[0] = obs
-            if i == self._skip - 1: self._obs_buffer[1] = obs
+            if i == self._skip - 2:
+                self._obs_buffer[0] = obs
+            if i == self._skip - 1:
+                self._obs_buffer[1] = obs
             reward += neg_r
             done_f = terminated or truncated
             total_reward += reward
@@ -341,8 +339,10 @@ class doubleDunckSkipFrame(gym.Wrapper):
             r_f = self.obs_reward(obs, action)
             reward += r_f
             # now_ = self.ball_owner_now(obs)
-            if i == self._skip - 2: self._obs_buffer[0] = obs
-            if i == self._skip - 1: self._obs_buffer[1] = obs
+            if i == self._skip - 2:
+                self._obs_buffer[0] = obs
+            if i == self._skip - 1:
+                self._obs_buffer[1] = obs
             reward += neg_r
             done_f = terminated or truncated
             total_reward += reward

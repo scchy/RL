@@ -8,10 +8,7 @@ import copy
 import os
 import numpy as np
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
-from torchvision import transforms
-from PIL import Image  
 from ._base_net import TD3ValueNet as valueNet
 from ._base_net import TD3PolicyNet as policyNet
 from ._base_net import TD3CNNPolicyNet as cnnPolicyNet
@@ -19,6 +16,9 @@ from ._base_net import TD3CNNValueNet  as cnnValueNet
 
 
 def picTrans(pic_np):
+    from torchvision import transforms
+    from PIL import Image
+
     pic_trans = transforms.Compose([
             transforms.Grayscale(),
             # transforms.Lambda(lambda x:cv2.Canny(np.array(x), 170, 300)),
@@ -146,33 +146,26 @@ class TD3:
         trick3: Target Policy Smoothing
             在target-actor输出的action中增加noise
         """
-        pt_action_low = torch.FloatTensor(self.action_low)
-        pt_action_high = torch.FloatTensor(self.action_high)
-        act_target = self.target_actor(state).cpu()
-        try:
-            # self.action_low + self.action_high)/2
-            noise = torch.stack([torch.normal(np.zero_like(self.action_low), (self.action_high-self.action_low)) for _ in range(act_target.shape[0])])
-            noise = (noise * self.policy_noise).clip(
-                torch.FloatTensor(self.policy_noise_clip_low), 
-                torch.FloatTensor(self.policy_noise_clip_high)
-            )
-        except Exception as e:
-            noise = (torch.randn(act_target.shape).float() * self.policy_noise).clip(
-                torch.FloatTensor(self.policy_noise_clip_low), 
-                torch.FloatTensor(self.policy_noise_clip_high))
-        smoothed_target_a = (act_target + noise).clip(pt_action_low, pt_action_high)
-        return smoothed_target_a
+        action_low = torch.as_tensor(self.action_low, dtype=torch.float32, device=state.device)
+        action_high = torch.as_tensor(self.action_high, dtype=torch.float32, device=state.device)
+        noise_low = torch.as_tensor(
+            self.policy_noise_clip_low, dtype=torch.float32, device=state.device
+        )
+        noise_high = torch.as_tensor(
+            self.policy_noise_clip_high, dtype=torch.float32, device=state.device
+        )
+        act_target = self.target_actor(state)
+        noise = (torch.randn_like(act_target) * self.policy_noise).clamp(noise_low, noise_high)
+        return (act_target + noise).clamp(action_low, action_high)
 
     def random_action(self):
         return np.random.uniform(self.action_low, self.action_high)
     
     def train_action(self, act):
-        try:
-            # self.action_low + self.action_high)/2
-            action_noise = torch.normal(np.zero_like(self.action_low), (self.action_high-self.action_low)).numpy()  * self.train_noise
-        except Exception as e:
-            action_noise = np.random.randn(self.action_dim) * self.train_noise
-
+        action_range = np.asarray(self.action_high) - np.asarray(self.action_low)
+        action_noise = np.random.normal(
+            0, self.train_noise * action_range, size=self.action_dim
+        )
         self.train_noise *= self.expl_noise_exp_reduce_factor
         self.train_noise = np.max([0.01, self.train_noise])
         # print("action_noise=", np.round(action_noise, 3), "act=", np.round(act, 3))
@@ -180,10 +173,9 @@ class TD3:
 
     @torch.no_grad()
     def policy(self, state):
-        try:
-            state = torch.FloatTensor(state[np.newaxis, ...]).to(self.device)
-        except Exception as e:
-            state = torch.stack(state._frames).float().to(self.device)
+        state = torch.as_tensor(
+            np.asarray(state), dtype=torch.float32, device=self.device
+        ).unsqueeze(0)
 
         # state = picTrans(state).to(self.device)
         # if self.CNN_env_flag:

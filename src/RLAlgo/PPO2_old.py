@@ -10,12 +10,9 @@ import typing as typ
 import numpy as np
 import torch
 import os
-from torch import nn
-from torch.nn import functional as F
 from ._base_net import PPOValueNet as valueNet
 from ._base_net import PPOPolicyBetaNet as policyNet
 from .grad_ana import gradCollecter
-import copy
 from torch import tensor
 from torch.utils.data import Dataset, DataLoader
 from functools import partial

@@ -6,12 +6,10 @@
 import typing as typ
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 from ._base_net import DDPGValueNet as valueNet
 from ._base_net import DDPGPolicyNet as policyNet
 import copy
-import os
 
 
 
@@ -58,7 +56,9 @@ class DDPG:
         self.off_minimal_size = DDPG_kwargs.get('off_minimal_size', 100)
 
     def policy(self, state):
-        state = torch.FloatTensor([state]).to(self.device)
+        state = torch.as_tensor(
+            np.asarray(state), dtype=torch.float32, device=self.device
+        ).unsqueeze(0)
         self.step_count += 1
         if self.train and self.step_count <= self.off_minimal_size:
             return np.random.uniform(self.action_low, self.action_high)
@@ -78,15 +78,16 @@ class DDPG:
 
     def update(self, samples):
         state, action, reward, next_state, done = zip(*samples)
-        state = torch.FloatTensor(state).to(self.device)
-        action = torch.tensor(action).to(self.device)
-        reward = torch.tensor(reward).view(-1, 1).to(self.device)
-        next_state = torch.FloatTensor(next_state).to(self.device)
-        done = torch.FloatTensor(done).view(-1, 1).to(self.device)
-        
-        target_action = self.target_actor(next_state)
-        next_q_value = self.target_critic(next_state, target_action)
-        q_targets = reward + self.gamma * next_q_value * ( 1.0 - done )
+        state = torch.as_tensor(np.stack(state), dtype=torch.float32, device=self.device)
+        action = torch.as_tensor(np.stack(action), dtype=torch.float32, device=self.device)
+        reward = torch.as_tensor(np.stack(reward), dtype=torch.float32, device=self.device).view(-1, 1)
+        next_state = torch.as_tensor(np.stack(next_state), dtype=torch.float32, device=self.device)
+        done = torch.as_tensor(np.stack(done), dtype=torch.float32, device=self.device).view(-1, 1)
+
+        with torch.no_grad():
+            target_action = self.target_actor(next_state)
+            next_q_value = self.target_critic(next_state, target_action)
+            q_targets = reward + self.gamma * next_q_value * (1.0 - done)
         critic_loss = torch.mean(F.mse_loss(self.critic(state, action).float(), q_targets.float()))
         self.critic_opt.zero_grad()
         critic_loss.backward()

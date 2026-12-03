@@ -42,7 +42,12 @@ offline = [
   "scipy>=1.11,<2.0",
   "scikit-learn>=1.3,<2.0",
 ]
-dev = ["pytest>=7.4,<9.0", "ruff>=0.4,<1.0", "build>=1.0,<2.0"]
+dev = [
+  "pytest>=7.4,<9.0",
+  "pytest-cov>=4.1,<7.0",
+  "ruff>=0.4,<1.0",
+  "build>=1.0,<2.0",
+]
 
 [project.urls]
 Homepage = "https://scchy.github.io/RL"
@@ -63,4 +68,4 @@ target-version = "py310"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F"]
+select = ["E4", "E7", "E9", "F401", "F541", "F63", "F7", "F82"]

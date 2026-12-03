@@ -6,13 +6,9 @@
 
 import os 
 from os.path import join as p_join
-import time
-import sys 
-import re
 import numpy as np 
 import gymnasium as gym
 import minari
-from tqdm.auto import tqdm
 from torch.utils.data import DataLoader, Dataset
 # export D4RL_DATASET_DIR=/home/scc/sccWork/devData/sccDisk/offline_rl_data
 data_dir = os.environ.get('MINARI_DATASETS_PATH')

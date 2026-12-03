@@ -27,8 +27,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
       - name: Lint core modules
-        run: ruff check src/RLAlgo/DQN.py src/RLUtils/config.py src/RLUtils/memory.py tests examples
+        run: ruff check src/RLAlgo src/RLUtils tests examples
       - name: Run unit and integration tests
-        run: pytest
+        run: pytest --cov=RLAlgo --cov=RLUtils --cov-report=term-missing --cov-fail-under=40
       - name: Build distributions
         run: python -m build

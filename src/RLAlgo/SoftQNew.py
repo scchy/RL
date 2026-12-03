@@ -12,7 +12,7 @@ from torch import nn
 from torch.optim import Adam
 from torch.distributions import Normal
 import numpy as np
-from typing import Tuple, Dict
+from typing import Dict
 from copy import deepcopy
 
 EPS = 1e-6

@@ -8,23 +8,17 @@
 # ============================================================================
 import typing as typ
 import numpy as np
-import numba
-from numba import prange
 import torch
 import os
-from torch import nn
-from torch.nn import functional as F
 from ._base_net import PPOValueNet as valueNet
 from ._base_net import PPOPolicyBetaNet as policyNet
 from ._base_net import PPOValueCNN, PPOPolicyCNN, PPOSharedCNN
 from .grad_ana import gradCollecter
 from .ICM import cnnICM
-import copy
 from torch import tensor
 from torch.utils.data import Dataset, DataLoader
 from functools import partial
 from collections import deque
-from typing import List
 
 
 def mini_batch(batch, mini_batch_size, adv_norm=False, device='cuda'):
@@ -102,7 +96,6 @@ def icm_mini_batch(batch, mini_batch_size, device='cuda'):
             torch.stack(actions)[rand_ids, :], torch.stack(mask)[rand_ids, :]
 
 
-@numba.jit(nopython=True)
 def reversed_comp(gamma, lbd, reward, done, last_v, old_v, advantage, gae, env_idx, td_target, old_v_arr):
     for t in list(range(len(reward)))[::-1]:
         if t == len(reward) - 1:
@@ -416,13 +409,13 @@ class PPO2:
                 actor_loss_item = actor_loss.cpu().detach().numpy()
                 loss_item = total_loss.cpu().detach().numpy()
                 if np.isnan(loss_item):
-                    print(f'>>>>>>>>>> nan loss=', loss_item)
-                    print(f'>>>>>>>>>> actor_loss=', actor_loss)
-                    print(f'>>>>>>>>>> ratio =', ratio)
-                    print(f'>>>>>>>>>> new_log_prob =', new_log_prob)
-                    print(f'>>>>>>>>>> old_log_prob =', old_log_prob)
-                    print(f'>>>>>>>>>> adv =', adv)
-                    print(f'>>>>>>>>>> critic_loss=', critic_loss)
+                    print('>>>>>>>>>> nan loss=', loss_item)
+                    print('>>>>>>>>>> actor_loss=', actor_loss)
+                    print('>>>>>>>>>> ratio =', ratio)
+                    print('>>>>>>>>>> new_log_prob =', new_log_prob)
+                    print('>>>>>>>>>> old_log_prob =', old_log_prob)
+                    print('>>>>>>>>>> adv =', adv)
+                    print('>>>>>>>>>> critic_loss=', critic_loss)
 
                 total_loss.backward()
                 if self.share_cnn_flag:
@@ -834,13 +827,13 @@ class cnnICMPPO2:
                 actor_loss_item = actor_loss.cpu().detach().numpy()
                 loss_item = total_loss.cpu().detach().numpy()
                 if np.isnan(loss_item):
-                    print(f'>>>>>>>>>> nan loss=', loss_item)
-                    print(f'>>>>>>>>>> actor_loss=', actor_loss)
-                    print(f'>>>>>>>>>> ratio =', ratio)
-                    print(f'>>>>>>>>>> new_log_prob =', new_log_prob)
-                    print(f'>>>>>>>>>> old_log_prob =', old_log_prob)
-                    print(f'>>>>>>>>>> adv =', adv)
-                    print(f'>>>>>>>>>> critic_loss=', critic_loss)
+                    print('>>>>>>>>>> nan loss=', loss_item)
+                    print('>>>>>>>>>> actor_loss=', actor_loss)
+                    print('>>>>>>>>>> ratio =', ratio)
+                    print('>>>>>>>>>> new_log_prob =', new_log_prob)
+                    print('>>>>>>>>>> old_log_prob =', old_log_prob)
+                    print('>>>>>>>>>> adv =', adv)
+                    print('>>>>>>>>>> critic_loss=', critic_loss)
 
                 total_loss.backward()
                 if self.share_cnn_flag:

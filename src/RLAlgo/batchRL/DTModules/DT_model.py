@@ -3,12 +3,10 @@
 # Reference: https://github.com/kzl/decision-transformer/blob/master/gym/decision_transformer/models/decision_transformer.py
 # ==============================================================================================
 
-import numpy as np 
 import torch 
 from torch import nn 
-import transformers
 from transformers import GPT2Model as orgGPT2Model
-from transformers import GPT2Config, DecisionTransformerGPT2Model, DecisionTransformerModel as orgDecisionTransformer
+from transformers import GPT2Config, DecisionTransformerModel as orgDecisionTransformer
 try:
     from .trajectory_gpt2 import GPT2Model
 except Exception as e:
