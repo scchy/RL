@@ -29,6 +29,11 @@ jobs:
       - name: Lint core modules
         run: ruff check src/RLAlgo src/RLUtils tests examples
       - name: Run unit and integration tests
-        run: pytest --cov=RLAlgo --cov=RLUtils --cov-report=term-missing --cov-fail-under=40
+        run: |
+          set -o pipefail
+          pytest --cov=RLAlgo --cov=RLUtils --cov-report=term-missing --cov-fail-under=40 | tee pytest.log
+      - name: Publish test diagnostics
+        if: failure()
+        run: cat pytest.log >> "$GITHUB_STEP_SUMMARY"
       - name: Build distributions
         run: python -m build
