@@ -1,74 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <title>RL学习</title>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="description" content="Description">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
-    <!-- 设置浏览器图标 -->
-  <link rel="icon" href="./pic/onePurch.png" type="image/x-icon" />
-  <link rel="shortcut icon" href="./pic/onePurch.png" type="image/x-icon" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ToyRL 强化学习笔记：价值方法、策略梯度、离线强化学习与论文阅读。">
+  <meta name="theme-color" content="#2563eb">
+  <title>ToyRL · 强化学习笔记</title>
+  <link rel="icon" href="./pic/onePurch.png" type="image/png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app">正在加载 ToyRL 文档…</div>
+  <noscript>请启用 JavaScript 以浏览文档，或直接访问 GitHub 仓库中的 docs 目录。</noscript>
   <script>
     window.$docsify = {
-      // 项目名称
-      name: 'RL学习记录',
-      // 仓库地址，点击右上角的Github章鱼猫头像会跳转到此地址
+      name: 'ToyRL 学习笔记',
       repo: 'https://github.com/scchy/RL',
-      // 侧边栏支持，默认加载的是项目根目录下的_sidebar.md文件
+      homepage: 'README.md',
       loadSidebar: true,
-      // 导航栏支持，默认加载的是项目根目录下的_navbar.md文件
       loadNavbar: true,
-      // 封面支持，默认加载的是项目根目录下的_coverpage.md文件
       coverpage: true,
-      // 最大支持渲染的标题层级
       maxLevel: 3,
-      // 自定义侧边栏后默认不会再生成目录，设置生成目录的最大层级（建议配置为2-4）
-      subMaxLevel: 4,
-      // 小屏设备下合并导航栏到侧边栏
+      subMaxLevel: 3,
       mergeNavbar: true,
-    }
-  </script>
-  <script>
-    window.$docsify = {
-      // 搜索配置(url：https://docsify.js.org/#/zh-cn/plugins?id=%e5%85%a8%e6%96%87%e6%90%9c%e7%b4%a2-search)
-      search:{
-        maxAge: 43200000,// 过期时间，单位毫秒，默认半天
-        paths: auto,// 注意：仅适用于 paths: 'auto' 模式
-        placeholder:'搜索',
-        noData:'找不到结果',
-        depth:6,
+      auto2top: true,
+      themeColor: '#2563eb',
+      search: {
+        maxAge: 43200000,
+        paths: 'auto',
+        placeholder: '搜索笔记',
+        noData: '没有找到相关内容',
+        depth: 6,
         hideOtherSidebarContent: true,
-        namespace: 'RL学习记录'
+        namespace: 'toyrl-docs'
       },
-      pagination:{
-        previousText:'上一篇',
-        nextText:'下一篇'
+      pagination: {
+        previousText: '上一篇',
+        nextText: '下一篇'
       }
-    }
+    };
   </script>
-<!-- docsify的js依赖 -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
-<!-- 下一页 -->
-<script src="//cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
-<!-- emoji表情支持 -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/emoji.min.js"></script>
-<!-- 图片放大缩小支持 -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/zoom-image.min.js"></script>
-<!-- 搜索功能支持 -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
-<!--在所有的代码块上添加一个简单的Click to copy按钮来允许用户从你的文档中轻易地复制代码-->
-<script src="//cdn.jsdelivr.net/npm/docsify-copy-code/dist/docsify-copy-code.min.js"></script>
-<script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
-<!-- <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.js"></script> -->
-<script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
-<!-- LaTeX display engine -->
-<script src="//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-<!--  docsify-latex plugin -->
-<script src="//cdn.jsdelivr.net/npm/docsify-latex@0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/emoji.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code/dist/docsify-copy-code.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-latex@0"></script>
 </body>
 </html>
