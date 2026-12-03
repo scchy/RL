@@ -5,7 +5,7 @@ DQN 用神经网络估计每个离散动作的 Q 值，再把“下一状态的�
 - **Double DQN**：解耦动作选择与动作估值，缓解最大化带来的高估。
 - **Dueling DQN**：把状态价值 $V(s)$ 与动作优势 $A(s,a)$ 分开建模，再合并成 Q 值。
 
-![DQN、Double DQN 与 Dueling DQN 的差异](/diagrams/dqn-variants.svg)
+<DiagramView src="/diagrams/dqn-variants.svg" alt="DQN、Double DQN 与 Dueling DQN 的差异" />
 
 ## 先读这三点
 

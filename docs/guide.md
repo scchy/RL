@@ -16,7 +16,7 @@
 
 ## 一张图理解 RL 的基本循环
 
-![智能体与环境在每个 timestep 的交互循环](/diagrams/agent-loop.svg)
+<DiagramView src="/diagrams/agent-loop.svg" alt="智能体与环境在每个 timestep 的交互循环" />
 
 读任何算法页时，都先问三个问题：
 

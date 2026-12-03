@@ -2,7 +2,7 @@
 
 只追求当前估计的最高回报，策略可能过早变得确定，错过更好的动作。Soft Actor-Critic（SAC）把策略熵加入目标：既希望回报高，也希望保留合理随机性。
 
-![SAC 最大熵目标与 Actor-Critic 更新路径](/diagrams/sac-entropy.svg)
+<DiagramView src="/diagrams/sac-entropy.svg" alt="SAC 最大熵目标与 Actor-Critic 更新路径" />
 
 可以把 SAC 的更新理解成三件事同时发生：
 

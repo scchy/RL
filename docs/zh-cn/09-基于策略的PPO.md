@@ -4,7 +4,7 @@
 
 PPO 沿用 TRPO 限制策略变化的目标，但把复杂的约束求解简化为概率比截断。
 
-![PPO-Clip 在正负优势下如何限制策略更新](/diagrams/ppo-clip.svg)
+<DiagramView src="/diagrams/ppo-clip.svg" alt="PPO-Clip 在正负优势下如何限制策略更新" />
 
 概率比定义为：
 
