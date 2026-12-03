@@ -1,6 +1,8 @@
-# ToyRL
+# AstraRL
 
-基于 PyTorch 与 Gymnasium 的强化学习学习、研究和实验仓库。包含算法实现、可复现实验、中文教程以及 CS285 作业记录。
+> 从算法理解到可复现研究与工程实践，探索强化学习的更大边界。
+
+AstraRL（原 ToyRL）是基于 PyTorch 与 Gymnasium 的强化学习学习、研究和实验仓库。包含算法实现、可复现实验、中文教程以及 CS285 作业记录。
 
 项目重点不是封装一个黑盒训练框架，而是提供**可以阅读、运行、调试和复现的算法代码**。
 
@@ -109,6 +111,16 @@ CI 在 Python 3.10、3.11 和 3.12 上执行相同检查，并要求核心语句
 - 网络保存为 PyTorch `state_dict`；加载时使用目标设备映射。
 - 完整复现实验时应同时记录依赖版本、环境 ID、算法参数和评估种子。
 
+## 历史权重兼容
+
+AstraRL 保留原算法导入路径和历史实验入口。CI 使用仓库中的真实权重执行严格加载与前向推理，覆盖 MLP、CNN、共享 CNN 及多种 Agent 加载路径：
+
+```bash
+pytest tests/test_historical_checkpoints.py
+```
+
+旧 SAC、PPO、TD3 CNN 和共享 PPO CNN 的结构差异由显式适配处理，不会用无条件 `strict=False` 隐藏参数错误。完整环境回放与 GIF 再生成计划见[迭代路线图](./ROADMAP.md)。
+
 ## 目录
 
 ```text
@@ -130,6 +142,7 @@ CI 在 Python 3.10、3.11 和 3.12 上执行相同检查，并要求核心语句
 ## 协作与维护
 
 - [贡献指南](./CONTRIBUTING.md)
+- [迭代路线图与历史权重兼容契约](./ROADMAP.md)
 - [变更记录](./CHANGELOG.md)
 - [行为准则](./CODE_OF_CONDUCT.md)
 - [安全政策](./SECURITY.md)

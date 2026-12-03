@@ -18,7 +18,7 @@ except ImportError:
 
 def _require_wandb():
     if wandb is None:
-        raise ImportError("Weights & Biases logging requires `pip install toyRL[logging]`.")
+        raise ImportError("Weights & Biases logging requires `pip install AstraRL[logging]`.")
 
 
 def _update_agent(agent, samples, wandb_flag):
@@ -43,7 +43,7 @@ def cuda_mem():
             nvmlShutdown,
         )
     except ImportError as exc:
-        raise ImportError("GPU memory reporting requires `pip install toyRL[logging]`.") from exc
+        raise ImportError("GPU memory reporting requires `pip install AstraRL[logging]`.") from exc
 
     # 21385MiB / 81920MiB
     fill = 0

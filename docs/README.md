@@ -1,4 +1,4 @@
-# ToyRL 强化学习笔记
+# AstraRL 强化学习笔记
 
 从基础理论、算法推导到代码实践和论文阅读，记录一条可执行、可复现的强化学习学习路径。
 
@@ -24,6 +24,7 @@
 - [安装与运行](https://github.com/scchy/RL#安装)
 - [算法与实验结果](https://github.com/scchy/RL#训练结果展示)
 - [贡献指南](https://github.com/scchy/RL/blob/main/CONTRIBUTING.md)
+- [迭代路线图](https://github.com/scchy/RL/blob/main/ROADMAP.md)
 - [变更记录](https://github.com/scchy/RL/blob/main/CHANGELOG.md)
 
 ## 学习资源

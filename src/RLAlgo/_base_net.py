@@ -190,6 +190,13 @@ class SACPolicyNet(nn.Module):
             log_prob = log_prob.sum(1, keepdim=True)
         return  action * self.action_bound, log_prob
 
+    def load_state_dict(self, state_dict, strict=True, assign=False):
+        legacy_missing = {"obs_mean", "obs_var", "mdn_head.weight", "mdn_head.bias"}
+        missing = set(self.state_dict()).difference(state_dict)
+        if missing and missing.issubset(legacy_missing):
+            strict = False
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
+
 
 class DDPGPolicyNet(nn.Module):
     """
@@ -325,6 +332,10 @@ class TD3CNNPolicyNet(nn.Module):
             return self.max_min_scale(torch.tanh(self.final_ln(self.fc_out(x))))
         return torch.tanh(self.final_ln(self.fc_out(x)).clip(-6.0, 6.0)) * self.action_bound
 
+    def load_state_dict(self, state_dict, strict=True, assign=False):
+        if "cnn_out_ln.weight" in state_dict and isinstance(self.cnn_out_ln, Identity):
+            self.cnn_out_ln = nn.LayerNorm(state_dict["cnn_out_ln.weight"].numel())
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
 
 
 class PPOPolicyBetaNet(nn.Module):
@@ -411,6 +422,13 @@ class PPOPolicyBetaNet(nn.Module):
         _, _, mean = self.forward(x)
         dist = torch.distributions.Categorical(logits=mean)
         return dist
+
+    def load_state_dict(self, state_dict, strict=True, assign=False):
+        legacy_normal_head = {"norm_out_layer.weight", "norm_out_layer.bias"}
+        missing = set(self.state_dict()).difference(state_dict)
+        if self.dist_type == "beta" and missing and missing.issubset(legacy_normal_head):
+            strict = False
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
 
     def __init(self):
         for layer in self.features:
@@ -845,6 +863,13 @@ class PPOPolicyCNN(nn.Module):
         dist = torch.distributions.Categorical(logits=mean)
         return dist
 
+    def load_state_dict(self, state_dict, strict=True, assign=False):
+        legacy_normal_head = {"norm_out_layer.weight", "norm_out_layer.bias"}
+        missing = set(self.state_dict()).difference(state_dict)
+        if self.dist_type == "beta" and missing and missing.issubset(legacy_normal_head):
+            strict = False
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
+
     def __init(self):
         for layer in self.features:
             orthogonal_init(layer['linear'], gain=np.sqrt(2))
@@ -1071,6 +1096,34 @@ class PPOSharedCNN(nn.Module):
         _, _, mean, value = self.forward(x)
         dist = torch.distributions.Categorical(logits=mean)
         return dist, value
+
+    def load_state_dict(self, state_dict, strict=True, assign=False):
+        shared_weight = "share_mlp.0.linear.weight"
+        if shared_weight in state_dict and not self.share_mlp:
+            output_dim, input_dim = state_dict[shared_weight].shape
+            activation = nn.ReLU(inplace=True) if self.act_type == "relu" else nn.Tanh()
+            reference = self.actor_features[0]["linear"]
+            self.share_mlp.append(
+                nn.ModuleDict({
+                    "linear": nn.Linear(
+                        input_dim,
+                        output_dim,
+                        device=reference.weight.device,
+                        dtype=reference.weight.dtype,
+                    ),
+                    "linear_action": activation,
+                })
+            )
+            for features in (self.actor_features, self.critic_features):
+                if features:
+                    previous = features[0]["linear"]
+                    features[0]["linear"] = nn.Linear(
+                        output_dim,
+                        previous.out_features,
+                        device=previous.weight.device,
+                        dtype=previous.weight.dtype,
+                    )
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
 
     def __init(self):
         # cnn

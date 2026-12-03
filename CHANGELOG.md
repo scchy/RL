@@ -2,6 +2,19 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，并使用语义化版本。
 
+## [0.2.0] - 2026-12-03
+
+### 新增
+
+- 项目品牌由 ToyRL 升级为 AstraRL，保留 `RLAlgo`、`RLUtils` 和历史实验入口。
+- 增加真实历史检查点加载与推理测试，覆盖 MLP、CNN 和共享 CNN。
+- 增加后续版本路线图和历史权重兼容契约。
+
+### 修复
+
+- 为旧 SAC 可选参数、旧 PPO Normal 输出头提供显式兼容加载。
+- 恢复旧 TD3 CNN 的 LayerNorm 和共享 PPO CNN 的首层 MLP 结构。
+
 ## [0.1.0] - 2026-12-03
 
 ### 新增

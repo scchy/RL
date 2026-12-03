@@ -3,8 +3,8 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "toyRL"
-version = "0.1.0"
+name = "AstraRL"
+version = "0.2.0"
 description = "Reproducible reinforcement learning algorithms and experiments"
 readme = "README.md"
 requires-python = ">=3.10"

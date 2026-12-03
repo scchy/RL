@@ -131,7 +131,7 @@ def make_envpool_atria(
         import envpool
     except ImportError as exc:
         raise ImportError(
-            "EnvPool is required for make_envpool_atria; install it with `pip install toyRL[envpool]`."
+            "EnvPool is required for make_envpool_atria; install it with `pip install AstraRL[envpool]`."
         ) from exc
 
     from .env_wrapper import envPoolRecordEpisodeStatistics

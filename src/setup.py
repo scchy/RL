@@ -2,8 +2,8 @@ from setuptools import find_namespace_packages, setup
 
 
 setup(
-    name="toyRL",
-    version="0.1.0",
+    name="AstraRL",
+    version="0.2.0",
     description="Reproducible reinforcement learning algorithms and experiments",
     packages=find_namespace_packages(include=["RLAlgo*", "RLUtils*"]),
     install_requires=[
