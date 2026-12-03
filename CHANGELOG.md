@@ -14,6 +14,7 @@
 
 - 为旧 SAC 可选参数、旧 PPO Normal 输出头提供显式兼容加载。
 - 恢复旧 TD3 CNN 的 LayerNorm 和共享 PPO CNN 的首层 MLP 结构。
+- 按检查点形状恢复 CQL 归一化参数，兼容新版 PyTorch 的严格形状校验。
 
 ## [0.1.0] - 2026-12-03
 

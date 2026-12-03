@@ -191,6 +191,12 @@ class SACPolicyNet(nn.Module):
         return  action * self.action_bound, log_prob
 
     def load_state_dict(self, state_dict, strict=True, assign=False):
+        for name in ("obs_mean", "obs_var"):
+            if name in state_dict and getattr(self, name).shape != state_dict[name].shape:
+                parameter = nn.Parameter(
+                    torch.empty_like(state_dict[name]), requires_grad=False
+                )
+                self.register_parameter(name, parameter)
         legacy_missing = {"obs_mean", "obs_var", "mdn_head.weight", "mdn_head.bias"}
         missing = set(self.state_dict()).difference(state_dict)
         if missing and missing.issubset(legacy_missing):
