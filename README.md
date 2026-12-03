@@ -134,7 +134,11 @@ pytest tests/test_historical_checkpoints.py
 ├── tests/               # 快速单元与集成测试
 ├── docs/                # 中文教程和论文笔记
 ├── projects/            # 独立算法实践
-└── cs285_2023HW/        # CS285 作业记录
+└── experiments/         # 课程、自学与探索性实验（不进入核心发行包）
+    ├── cs285_2023HW/
+    ├── joyRLTask/
+    ├── Self_Study/
+    └── train.ipynb
 ```
 
 在线文档：[https://scchy.github.io/RL](https://scchy.github.io/RL)。项目采用 [MIT License](./LICENSE)。

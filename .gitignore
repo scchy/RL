@@ -25,6 +25,10 @@
 
 /cs285_2023HW/HW*/data/*.pkl
 /cs285_2023HW/HW*/data/run_summary/*
+/experiments/cs285_2023HW/HW*/data/*.pkl
+/experiments/cs285_2023HW/HW*/data/run_summary/*
+/experiments/logs/
+/experiments/scratch/
 
 # Python tooling
 __pycache__/
